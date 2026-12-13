@@ -10,14 +10,14 @@
 [![Platforms](https://img.shields.io/badge/Platforms-Antigravity%20%7C%20ChatGPT%20%7C%20Codex%20%7C%20Claude%20%7C%20DeepSeek-10B981?style=flat-square)](#skill-architecture)
 [![Antigravity 十场均分 97.22](https://img.shields.io/badge/Antigravity-10%20场%20·%20均分%2097.22-4F46E5?style=flat-square)](#benchmark-results)
 [![ChatGPT 十场均分 96.41](https://img.shields.io/badge/ChatGPT-10%20场%20·%20均分%2096.41-0EA5E9?style=flat-square)](#results-all)
-[![DeepSeek 六场均分 87.65](https://img.shields.io/badge/DeepSeek-6%20场%20·%20均分%2087.65-0F172A?style=flat-square)](#deepseek-results)
+[![DeepSeek 十场均分 84.98](https://img.shields.io/badge/DeepSeek-10%20场%20·%20均分%2084.98-0F172A?style=flat-square)](#deepseek-results)
 [![Python Stdlib](https://img.shields.io/badge/CLI-Python%203.10%2B%20Stdlib-334155?style=flat-square)](#quick-start)
 
 **[下载通用 Skill 包（ZIP）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-practice.zip)** · **[下载离线题库导航（HTML）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-map.html)** · [在线查 83 项页面功能](./.agents/skills/fenbi-practice/references/page-map.md) · [查国考 7 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题)
 
-[十场战绩](#results-all) · [DeepSeek 三卷 91.07](./records/deepseek-fenbi-records.md) · [安徽成绩与复盘](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [广东、天津、四川逐题记录](./records/chatgpt-gd-tj-sc-2027.md) · [三卷错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md) · [浙江逐题记录](./records/chatgpt-zhejiang-2027.md) · [浙江错题复盘](./records/chatgpt-zhejiang-2027-review.md)
+[十场战绩](#results-all) · [DeepSeek 十卷 84.98](./records/deepseek-fenbi-records.md) · [安徽成绩与复盘](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [广东、天津、四川逐题记录](./records/chatgpt-gd-tj-sc-2027.md) · [三卷错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md) · [浙江逐题记录](./records/chatgpt-zhejiang-2027.md) · [浙江错题复盘](./records/chatgpt-zhejiang-2027-review.md)
 
-[双模型对比](#benchmark-results) · [DeepSeek 三卷实测](#deepseek-results) · [统一 Skill 架构](#skill-architecture) · [分平台安装与调用](#quick-start) · [真题与解析索引](#exam-index) · [仓库目录](#repo-tree)
+[双模型对比](#benchmark-results) · [DeepSeek 十卷实测](#deepseek-results) · [统一 Skill 架构](#skill-architecture) · [分平台安装与调用](#quick-start) · [真题与解析索引](#exam-index) · [仓库目录](#repo-tree)
 
 </div>
 
@@ -65,11 +65,11 @@
 | **2027 浙江省考《行测》A 类** | 120 | **92.2 / 100**<br><sub>111 对 / 9 错 · 击败 99.9%</sub> | **93.0 / 100**<br><sub>112 对 / 8 错 · 用时 10 分 1 秒</sub> | **82.9 / 100**<br><sub>100 对 / 20 错 · 46 秒 · 击败 99.4%</sub> | 59.7 | [Antigravity 解析](./exams/2027-zhejiang-xingce/01-A类/参考答案及解析.md) ｜ [Codex A 卷答题卡](./records/chatgpt-zhejiang-2027.md#a-类逐题核对) |
 | **2027 浙江省考《行测》B 类** | 115 | **100.0 / 100**<br><sub>**115 全对 / 0 错 · 击败 100%**</sub> | **94.6 / 100**<br><sub>109 对 / 6 错 · 用时 5 分 40 秒</sub> | **83.5 / 100**<br><sub>96 对 / 19 错 · 19 秒 · 击败 99.3%</sub> | 58.8 | [Antigravity 解析](./exams/2027-zhejiang-xingce/02-B类/参考答案及解析.md) ｜ [Codex B 卷答题卡](./records/chatgpt-zhejiang-2027.md#b-类逐题核对) |
 | **2027 浙江省考《行测》C 类** | 110 | **100.0 / 100**<br><sub>**110 全对 / 0 错 · 击败 100%**</sub> | **94.6 / 100**<br><sub>104 对 / 6 错 · 用时 1 分 57 秒</sub> | **85.3 / 100**<br><sub>94 对 / 16 错 · 59 秒 · 击败 99.7%</sub> | 60.2 | [Antigravity 解析](./exams/2027-zhejiang-xingce/03-C类/参考答案及解析.md) ｜ [Codex C 卷答题卡](./records/chatgpt-zhejiang-2027.md#c-类逐题核对) |
-| **2027 广东省考《行测》** | 90 | **99.0 / 100**<br><sub>89 对 / 1 错（仅 Q69）· 击败 99.9%</sub> | **97.9 / 100**<br><sub>88 对 / 2 错 · 用时 8 分 48 秒</sub> | — 待测 | 66.5 | [Antigravity 解析](./exams/2027-guangdong-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#广东逐题核对) |
-| **2027 天津市考《行测》** | 120 | **96.0 / 100**<br><sub>115 对 / 5 错 · 击败 99.9%</sub> | **95.2 / 100**<br><sub>114 对 / 6 错 · 用时 11 分 23 秒</sub> | — 待测 | 58.7 | [Antigravity 解析](./exams/2027-tianjin-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#天津逐题核对) |
-| **2027 四川省考 / 选调《行测》** | 100 | **97.0 / 100**<br><sub>97 对 / 3 错 · 击败 99.9%</sub> | **96.0 / 100**<br><sub>96 对 / 4 错 · 用时 11 分 35 秒</sub> | — 待测 | 65.6 | [Antigravity 解析](./exams/2027-sichuan-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#四川逐题核对) |
-| **2026 安徽省考《行测》** | 125 | **99.2 / 100**<br><sub>124 对 / 1 错 · 击败 99.9%</sub> | **98.4 / 100**<br><sub>123 对 / 2 错 · 判断 33/35 · 25 分 9 秒</sub> | — 待测 | 62.6 | [安徽省考解析](./exams/2026-anhui-xingce/参考答案及解析.md) ｜ [125题精解索引](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
-| **十卷等权平均 / 总览** | **1175** | **均分 97.22**<br><sub>十卷合计 1142 / 1175（97.19%）</sub> | **均分 96.41**<br><sub>十卷合计 1134 / 1175（96.51%）</sub> | **均分 87.65**<br><sub>已测六卷 · 合计 651 / 740（87.9%）· 图形推理 15 / 48</sub> | **60.07** | [Gemini 粤津川](./records/2027-gd-tj-sc-xingce-records.md) ｜ [浙江](./records/2027-zhejiang-xingce-records.md) ｜ [国考](./records/2027-guokao-xingce-records.md) ｜ [安徽](./records/2026-anhui-xingce-record.md) |
+| **2027 广东省考《行测》** | 90 | **99.0 / 100**<br><sub>89 对 / 1 错（仅 Q69）· 击败 99.9%</sub> | **97.9 / 100**<br><sub>88 对 / 2 错 · 用时 8 分 48 秒</sub> | **83.9 / 100**<br><sub>75 对 / 15 错 · 2 分 43 秒 · 击败 95.6%</sub> | 66.6 | [Antigravity 解析](./exams/2027-guangdong-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#广东逐题核对) |
+| **2027 天津市考《行测》** | 120 | **96.0 / 100**<br><sub>115 对 / 5 错 · 击败 99.9%</sub> | **95.2 / 100**<br><sub>114 对 / 6 错 · 用时 11 分 23 秒</sub> | **77.6 / 100**<br><sub>95 对 / 25 错 · 击败 97.5%</sub> | 58.7 | [Antigravity 解析](./exams/2027-tianjin-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#天津逐题核对) |
+| **2027 四川省考 / 选调《行测》** | 100 | **97.0 / 100**<br><sub>97 对 / 3 错 · 击败 99.9%</sub> | **96.0 / 100**<br><sub>96 对 / 4 错 · 用时 11 分 35 秒</sub> | **77.0 / 100**<br><sub>77 对 / 23 错 · 57 秒 · 击败 86.8%</sub> | 65.6 | [Antigravity 解析](./exams/2027-sichuan-xingce/参考答案及解析.md) ｜ [Codex 答题卡](./records/chatgpt-gd-tj-sc-2027.md#四川逐题核对) |
+| **2026 安徽省考《行测》** | 125 | **99.2 / 100**<br><sub>124 对 / 1 错 · 击败 99.9%</sub> | **98.4 / 100**<br><sub>123 对 / 2 错 · 判断 33/35 · 25 分 9 秒</sub> | **86.4 / 100**<br><sub>108 对 / 17 错 · 46 秒 · 击败 98.2%</sub> | 62.7 | [安徽省考解析](./exams/2026-anhui-xingce/参考答案及解析.md) ｜ [125题精解索引](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
+| **十卷等权平均 / 总览** | **1175** | **均分 97.22**<br><sub>十卷合计 1142 / 1175（97.19%）</sub> | **均分 96.41**<br><sub>十卷合计 1134 / 1175（96.51%）</sub> | **均分 84.98**<br><sub>十卷合计 1006 / 1175（85.6%）· 图形推理 23 / 79</sub> | **60.09** | [Gemini 粤津川](./records/2027-gd-tj-sc-xingce-records.md) ｜ [浙江](./records/2027-zhejiang-xingce-records.md) ｜ [国考](./records/2027-guokao-xingce-records.md) ｜ [安徽](./records/2026-anhui-xingce-record.md) |
 
 > **浙江三卷作答口径说明**：Antigravity 的 2027 浙江 A 类（`92.2`）为首轮独立盲做并直接交卷；因 B 类（115 题）与 C 类（110 题）全部题目均为 A 类的真子集，B、C 两场（双 `100.0`）通过 `plans.py --reuse` 与图文指纹校验复用了 A 类交卷后经官方解析校准的标准答案（详情见 [2027 浙江省考三卷记录](./records/2027-zhejiang-xingce-records.md)）。广东（`99.0`）、天津（`96.0`）、四川（`97.0`）三卷均为首轮独立盲做并直接交卷（详情见 [2027 粤津川三卷记录](./records/2027-gd-tj-sc-xingce-records.md)）。
 
@@ -98,9 +98,9 @@
 ---
 
 <a id="deepseek-results"></a>
-### DeepSeek Harness（DSH）六卷实测
+### DeepSeek Harness（DSH）十卷实测
 
-执行主体为 **DeepSeek Harness**，浏览器侧走 `browser-skill`（bsk）直连粉笔题库：先在本地离线盲做并逐题写下思路，再核对题序与选项顺序、批量填答、回读审计，最后交卷读官方报告。六卷均通过交卷前审计（逐题回读 `checkedCount` 与答案表 `diff = []`）。
+执行主体为 **DeepSeek Harness**，浏览器侧走 `browser-skill`（bsk）直连粉笔题库：只抓做题页的题干与选项（页面不含答案与解析），逐题自行推理后批量填答，交卷前逐题回读审计，再交卷读官方报告。十卷均通过交卷前审计（逐题回读 `checkedCount` 与答案表 `bad = []`）。全程未打开任何解析页或参考答案。
 
 | 试卷 | 得分 | 答对 / 题量 | 用时 | 排名 | 政治 | 常识 | 数量 | 言语 | 判断（图形） | 资料 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -110,15 +110,21 @@
 | 2027 浙江 A 类 | **82.9** | 100 / 120 | 46 秒 | 99.4% | **7/10** | 10/10 | **20/20** | **20/25** | 29/40（**3/10**） | 14/15 |
 | 2027 浙江 B 类 | **83.5** | 96 / 115 | 19 秒 | 99.3% | **7/10** | 9/10 | 19/20 | 21/25 | 27/35（**2/8**） | 13/15 |
 | 2027 浙江 C 类 | **85.3** | 94 / 110 | 59 秒 | 99.7% | **8/10** | — | 14/15 | — | 27/35（**2/8**） | **15/15** |
-| **六卷合计** | **87.65** | **651 / 740** | | | 82/90 | 64/65 | 86/90 | 125/160 | 165/215（**15/48**） | 99/105 |
+| 2026 安徽 | **86.4** | 108 / 125 | 46 秒 | 98.2% | 14/15 | 15/15 | 12/15 | 22/25 | 33/35（**3/5**） | **12/20** |
+| 2027 广东 | **83.9** | 75 / 90 | 2 分 43 秒 | 95.6% | 10/10 | 5/5 | 14/15 | 15/15 | 17/25（**0/5**） | 14/20 |
+| 2027 天津 | **77.6** | 95 / 120 | — | 97.5% | 12/15 | 9/10 | 13/15 | 23/25 | 30/35（**3/5**） | **8/20** |
+| 2027 四川 | **77.0** | 77 / 100 | 57 秒 | 86.8% | 9/10 | 8/10 | 8/10 | 22/25 | 21/30（**2/8**） | 9/15 |
+| **十卷合计** | **84.98** | **1006 / 1175** | | | 127/140 | 86/90 | 133/145 | 207/230 | 266/340（**23/79**） | 142/180 |
 
-- **图形推理是单一短板**：六卷 48 道图形推理只对 15 道（31.3%）。国考三卷 34 道错题里图形占 22 道；浙江三卷 55 道错题里图形占 19 道。
-- **国考非图形部分近乎满分**：政治 60/60、常识 45/45、定义/类比/逻辑 75/75，非图形合计 353/365（96.7%），与 Antigravity、ChatGPT 基本持平。
-- **浙江卷暴露两处独立缺口**：省级时政（政治 22/30，国考同模块 60/60）与浙江风格言语（A、B 两卷 41/50）。这两块与国考题库不重叠。
-- 短板性质是**图像判读精度**而非方法缺失：思路里能写出该看的维度（平移、叠加、对称、点线面、空间重构），但落到位图上读黑格坐标、灰阶层次、折叠邻接时会看错。离线作答用的是 160dpi 页面渲染图。
-- 详细分项、失分结构、可复现 key 与结论见 [DeepSeek 粉笔实测记录](./records/deepseek-fenbi-records.md)；六卷 740 题离线作答与逐题思路见 [records/deepseek-answers/](./records/deepseek-answers/)。
-- 未测：2026 安徽省考。粉笔题库的安徽卷与本地回忆版结构不一致（政治 15 题 vs 13 题，总数同为 125），题序会错位，强行填答只会得到假失分。
-- 说明：DeepSeek 的用时（19–59 秒）是脚本填答与交卷的墙上时间，推理发生在离线阶段，与另两个模型的人工节奏口径不同，比较时不宜连用时一并比较。
+- **图形推理仍是最大短板**：十卷 79 道图形推理只对 23 道（29.1%）。广东卷 5 题全错、四川卷 8 题对 2。
+- **图片型资料分析是新增失分块**：前六卷资料分析 99/105（94%，文字＋简单表格）；安徽、广东、天津、四川四卷的资料分析大量使用图片型图表（安徽债券材料 3 张图、天津商品交易市场 2 图、四川港口与茶叶 6 图），文字层拿不到数值，这四卷只有 43/75（57%）。凡文字型材料，正确率立刻回到 90% 以上（安徽文字资料 5/5、天津服装出口 4/5、四川软件业务 3/3、广东 APEC 5/5）。
+- **文字型模块已在高分区**：政治 127/140、常识 86/90、数量 133/145、言语 207/230，四块合计 553/605（91.4%）。
+- **省级时政仍是缺口**：浙江 22/30、天津 12/15，失分集中在省级政策文件与地方表述；国考同模块 60/60 全对。
+- **浙江风格言语也偏低**：A、B 两卷 41/50，与国考的"中心理解"取向不同。
+- 短板性质要分开看：图形推理是**图像判读精度**问题（思路里能写出该看的维度——平移、叠加、对称、点线面、空间重构，但落到位图上读黑格坐标、灰阶层次、折叠邻接时会看错）；图片型资料分析是**输入通道**问题，不是推理能力下降。
+- 详细分项、失分结构、可复现 key 与结论见 [DeepSeek 粉笔实测记录](./records/deepseek-fenbi-records.md)；十卷 1175 题作答记录见 [records/deepseek-answers/](./records/deepseek-answers/)。
+- 安徽卷口径：本地留存的《2026安徽行测_作答与解析.md》实为 **2025 年版**（政治理论 13 题），与粉笔 2026 版（政治理论 15 题）不是同一份卷子。本轮按粉笔 2026 版重新盲做，未使用该文件。
+- 说明：DeepSeek 的用时（19 秒–2 分 43 秒）是脚本填涂与交卷的墙上时间，推理发生在抓题与判断阶段，与另两个模型的人工节奏口径不同，比较时不宜连用时一并比较。
 
 ---
 
@@ -273,8 +279,8 @@ gongkao/
     ├── chatgpt-zhejiang-2027-review.md         # 浙江 8 道错题的跨卷复盘
     ├── chatgpt-answer-drafts.md                # ChatGPT 385 题作答草稿与复盘
     ├── chatgpt-anhui-2026-review.md            # 安徽 98.4 分场次第 83、92 题复盘与图解
-    ├── deepseek-fenbi-records.md               # DeepSeek 国考三卷 91.5 / 89.7 / 92.0 实测、分项与错因结构
-    ├── deepseek-answers/                       # DeepSeek 六卷 740 题离线作答与逐题思路
+    ├── deepseek-fenbi-records.md               # DeepSeek 十卷 84.98 实测、分项与错因结构
+    ├── deepseek-answers/                       # DeepSeek 十卷 1175 题作答记录与逐题答案
     ├── anhui-2026-{knowledge,review,reasoning}.md
     └── screenshots/                            # 粉笔官方成绩单与练习历史截图
 ```
