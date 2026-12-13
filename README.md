@@ -8,12 +8,12 @@
 
 [![Unified Skill](https://img.shields.io/badge/Skill-fenbi--practice%20v3.0-4F46E5?style=flat-square)](./.agents/skills/fenbi-practice/SKILL.md)
 [![Platforms](https://img.shields.io/badge/Platforms-Antigravity%20%7C%20ChatGPT%20%7C%20Codex%20%7C%20Claude-10B981?style=flat-square)](#skill-architecture)
-[![ChatGPT 2027 九场](https://img.shields.io/badge/ChatGPT%202027-9%20场%20·%20均分%2096.19-0EA5E9?style=flat-square)](#results-2027)
+[![ChatGPT 十场均分 96.41](https://img.shields.io/badge/ChatGPT-10%20场%20·%20均分%2096.41-0EA5E9?style=flat-square)](#results-all)
 [![Python Stdlib](https://img.shields.io/badge/CLI-Python%203.10%2B%20Stdlib-334155?style=flat-square)](#quick-start)
 
 **[下载通用 Skill 包（ZIP）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-practice.zip)** · **[下载离线题库导航（HTML）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-map.html)** · [在线查 83 项页面功能](./.agents/skills/fenbi-practice/references/page-map.md) · [查国考 7 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题)
 
-[2027 九场战绩](#results-2027) · [广东、天津、四川逐题记录](./records/chatgpt-gd-tj-sc-2027.md) · [三卷错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md) · [浙江逐题记录](./records/chatgpt-zhejiang-2027.md) · [浙江错题复盘](./records/chatgpt-zhejiang-2027-review.md)
+[十场战绩](#results-all) · [安徽成绩与复盘](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [广东、天津、四川逐题记录](./records/chatgpt-gd-tj-sc-2027.md) · [三卷错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md) · [浙江逐题记录](./records/chatgpt-zhejiang-2027.md) · [浙江错题复盘](./records/chatgpt-zhejiang-2027-review.md)
 
 [双模型对比](#benchmark-results) · [统一 Skill 架构](#skill-architecture) · [分平台安装与调用](#quick-start) · [真题与解析索引](#exam-index) · [仓库目录](#repo-tree)
 
@@ -21,31 +21,35 @@
 
 ---
 
+<a id="results-all"></a>
 <a id="results-2027"></a>
-## 一、ChatGPT / Codex 的 2027 年行测九场战绩
+## 一、ChatGPT / Codex 行测十场战绩
 
-2026 年 12 月 13 日，ChatGPT / Codex 在粉笔网页端完成国考三卷、浙江 A/B/C 三卷及广东、天津、四川各一卷。九场等权均分 **96.19 分**，累计答对 **1011/1050**，按题正确率 **96.29%**。得分和用时取自各场交卷报告，满分均为 100 分。2027 指试卷年度，九份均为网友回忆版。
+2027 年九场和 2026 年安徽省考一场，**十场等权均分 96.41 分**，累计答对 **1134/1175**，按题正确率 **96.51%**。年份指试卷年度，十份均为网友回忆版。得分和用时取自粉笔交卷报告，每卷满分 100 分。
 
 | 试卷 | 粉笔得分 | 答对 / 题量 | 答错 | 未答 | 平台用时 | 记录与复盘 |
 | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
-| 国考副省级 | **96** | 130 / 135 | 5 | 0 | 37 分 33 秒 | [成绩与 5 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题) |
-| 国考行政执法卷 | **99.2** | 129 / 130 | 1 | 0 | 22 分 9 秒 | [第 102 题复盘](./records/chatgpt-answer-drafts.md#2027-国考行政执法卷) |
-| 国考地市级 | **99.2** | 129 / 130 | 1 | 0 | 33 分 21 秒 | [第 44 题复盘](./records/chatgpt-answer-drafts.md#2027-国考地市级) |
-| 浙江 A 类 | **93** | 112 / 120 | 8 | 0 | 10 分 1 秒 | [A 卷答题卡](./records/chatgpt-zhejiang-2027.md#a-类逐题核对) |
-| 浙江 B 类 | **94.6** | 109 / 115 | 6 | 0 | 5 分 40 秒 | [B 卷答题卡](./records/chatgpt-zhejiang-2027.md#b-类逐题核对) |
-| 浙江 C 类 | **94.6** | 104 / 110 | 6 | 0 | 1 分 57 秒 | [C 卷答题卡](./records/chatgpt-zhejiang-2027.md#c-类逐题核对) |
-| 广东省考 | **97.9** | 88 / 90 | 2 | 0 | 8 分 48 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#广东逐题核对) · [2 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#广东卷) |
-| 天津市考 | **95.2** | 114 / 120 | 6 | 0 | 11 分 23 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#天津逐题核对) · [6 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#天津卷) |
-| 四川省考 / 选调 | **96** | 96 / 100 | 4 | 0 | 11 分 35 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#四川逐题核对) · [4 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#四川卷) |
-| **九场等权均分 / 累计题数** | **96.19** | **1011 / 1050** | **39** | **0** | | [成绩核验记录](./records/chatgpt-fenbi-records.md) |
+| 2027 国考副省级 | **96** | 130 / 135 | 5 | 0 | 37 分 33 秒 | [成绩与 5 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题) |
+| 2027 国考行政执法卷 | **99.2** | 129 / 130 | 1 | 0 | 22 分 9 秒 | [第 102 题复盘](./records/chatgpt-answer-drafts.md#2027-国考行政执法卷) |
+| 2027 国考地市级 | **99.2** | 129 / 130 | 1 | 0 | 33 分 21 秒 | [第 44 题复盘](./records/chatgpt-answer-drafts.md#2027-国考地市级) |
+| 2027 浙江 A 类 | **93** | 112 / 120 | 8 | 0 | 10 分 1 秒 | [A 卷答题卡](./records/chatgpt-zhejiang-2027.md#a-类逐题核对) |
+| 2027 浙江 B 类 | **94.6** | 109 / 115 | 6 | 0 | 5 分 40 秒 | [B 卷答题卡](./records/chatgpt-zhejiang-2027.md#b-类逐题核对) |
+| 2027 浙江 C 类 | **94.6** | 104 / 110 | 6 | 0 | 1 分 57 秒 | [C 卷答题卡](./records/chatgpt-zhejiang-2027.md#c-类逐题核对) |
+| 2027 广东省考 | **97.9** | 88 / 90 | 2 | 0 | 8 分 48 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#广东逐题核对) · [2 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#广东卷) |
+| 2027 天津市考 | **95.2** | 114 / 120 | 6 | 0 | 11 分 23 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#天津逐题核对) · [6 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#天津卷) |
+| 2027 四川省考 / 选调 | **96** | 96 / 100 | 4 | 0 | 11 分 35 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#四川逐题核对) · [4 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#四川卷) |
+| **2027 九场小计** | **96.19** | **1011 / 1050** | **39** | **0** | | 按题正确率 **96.29%** |
+| 2026 安徽省考 | **98.4** | 123 / 125 | 2 | 0 | 25 分 9 秒 | [分项成绩](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [作答草稿](./records/chatgpt-answer-drafts.md#2026-安徽省考) · [125 题复盘](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
+| **十场等权均分 / 累计题数** | **96.41** | **1134 / 1175** | **41** | **0** | | [成绩核验记录](./records/chatgpt-fenbi-records.md) |
 
+- **安徽**判断推理答对 33/35，其他五个模块全对。交卷截图未显示两道错题的具体题号，作答草稿仅供复盘参考。
 - **广东、天津、四川**共答对 298/310 题。查看[分项成绩和 310 题实选对照](./records/chatgpt-gd-tj-sc-2027.md)及[12 道错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md)。
 - **浙江**三卷有大量同题，B、C 卷复用了先前的作答，每卷还含 2 道按提示选 A 得分的缺失题。上表按场次累计，重复题照计。详见[分项成绩和跨卷题号](./records/chatgpt-zhejiang-2027.md)及[20 次错误对应的 8 道题](./records/chatgpt-zhejiang-2027-review.md)。
 
 <a id="benchmark-results"></a>
 ### 双模型共同完成的 4 套试卷（Antigravity vs ChatGPT）
 
-下表只比较两个模型均有成绩报告的试卷，包含 2027 国考三卷和 2026 安徽省考。国考的 ChatGPT 成绩与上表是同三场，安徽卷只计入本表。
+下表只比较两个模型均有成绩报告的四套试卷。ChatGPT 的 2027 国考三卷和 2026 安徽省考均已计入上方十场总表，每场只计一次。
 
 <div align="center">
   <img src="./assets/benchmark-chart.svg" alt="Antigravity vs ChatGPT 粉笔实测得分对比图" width="100%" />
@@ -177,7 +181,7 @@ node --test scripts/tests/test_map_ui.cjs
 | **2027 国考行政执法卷（130 题）** | [原卷 MD](./exams/2027-guokao-xingce/03-行政执法卷/2027年国家公务员录用考试《行测》题（行政执法卷网友回忆版）.md) · [图推/资料原图](./exams/2027-guokao-xingce/03-行政执法卷/images/) | [100分满分解析](./exams/2027-guokao-xingce/03-行政执法卷/参考答案及解析.md) · [Codex 27题精讲](./.agents/skills/fenbi-practice/references/worked-examples.md) |
 | **2027 浙江省考 A / B / C 类** | [345 个实选与粉笔答案](./records/chatgpt-zhejiang-2027.md) | [分项成绩](./records/chatgpt-zhejiang-2027.md#分项成绩) · [跨卷错题复盘](./records/chatgpt-zhejiang-2027-review.md) |
 | **2027 广东、天津、四川** | [310 题实选与粉笔答案](./records/chatgpt-gd-tj-sc-2027.md) | [分项成绩](./records/chatgpt-gd-tj-sc-2027.md#分项成绩) · [12 道错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md) |
-| **2026 安徽省考行测（125 题）** | [原卷 MD](./exams/2026-anhui-xingce/2026年安徽省公务员录用考试《行测》题（网友回忆版）.md) · [12 张原图](./exams/2026-anhui-xingce/images/) | [99.2分完整解析](./exams/2026-anhui-xingce/参考答案及解析.md) · [政治常识30题](./records/anhui-2026-knowledge.md) · [70题综合](./records/anhui-2026-review.md) · [判断25题](./records/anhui-2026-reasoning.md) |
+| **2026 安徽省考行测（125 题）** | [原卷 MD](./exams/2026-anhui-xingce/2026年安徽省公务员录用考试《行测》题（网友回忆版）.md) · [12 张原图](./exams/2026-anhui-xingce/images/) | [Antigravity 99.2 分解析](./exams/2026-anhui-xingce/参考答案及解析.md) · [ChatGPT 98.4 分报告](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [政治常识 30 题](./records/anhui-2026-knowledge.md) · [综合 70 题](./records/anhui-2026-review.md) · [判断 25 题](./records/anhui-2026-reasoning.md) |
 
 ---
 
@@ -218,7 +222,7 @@ gongkao/
 └── records/
     ├── 2027-guokao-xingce-records.md           # Antigravity 国考三卷战绩与工程复盘
     ├── 2026-anhui-xingce-record.md             # Antigravity 安徽省考 99.2 战绩与唯一错题复盘
-    ├── chatgpt-fenbi-records.md                # ChatGPT 2027 年九场及 2026 安徽成绩核验索引
+    ├── chatgpt-fenbi-records.md                # ChatGPT 十场成绩核验索引（2027 九场、2026 安徽一场）
     ├── chatgpt-gd-tj-sc-2027.md               # 广东、天津、四川分项成绩与 310 题实选对照
     ├── chatgpt-gd-tj-sc-2027-review.md        # 广东、天津、四川 12 道错题复盘
     ├── chatgpt-zhejiang-2027.md                # 浙江三卷成绩与 345 个实选、粉笔答案
