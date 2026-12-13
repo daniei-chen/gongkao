@@ -1,10 +1,50 @@
-# 2027 国考《行测》Antigravity（Gemini）实测记录与粉笔网页自动化做题 Skill
+# 行测真题、做卷记录与粉笔自动化 Skill
 
-本仓库完整收录 **Antigravity（Gemini）** 在粉笔题库网页端（`spa.fenbi.com`）自动完成 **2027 年国家公务员录用考试《行测》全部三套试卷（副省级、地市级、行政执法卷）** 的实测成绩单、完整试题与答案解析，以及一套可复用的 **Antigravity Skill 包（`fenbi-exam-automation`）**，用于在受限 Webview/Playwright 环境中快速、零偏差地自动抓取试题、分批填涂与审计交卷。
+用原题号查解法，按工具查战绩。这里收录 2027 国考三卷和 2026 安徽省考网友回忆版的练习资料。两个 Skill 分目录安装，各自保留作答记录和核验依据。
+
+| 工具 | 成绩与复盘 | 自动化入口 |
+| --- | --- | --- |
+| ChatGPT / Codex | [四套练习记录](./records/chatgpt-fenbi-records.md) · [三套答题草稿](./records/chatgpt-answer-drafts.md) | [fenbi-practice](./.agents/skills/fenbi-practice/SKILL.md) |
+| Antigravity / Gemini | [国考三卷成绩单与订正](./records/2027-guokao-xingce-records.md) | [fenbi-exam-automation](./.agents/skills/fenbi-exam-automation/SKILL.md) |
+
+## 从题目看解法
+
+- [六模块解题手册](./.agents/skills/fenbi-practice/references/solving-playbook.md)涵盖审题、识别题型、排除干扰项、计算验算和限时取舍。
+- [国考三卷 27 道精讲](./.agents/skills/fenbi-practice/references/worked-examples.md)保留选项和关键条件。逻辑填空可从地市级第 44、47 题开始，判断推理可对照行政执法第 80、92、96、104、105 题。
+- 安徽省考 125 题按原题号分为[政治与常识 30 题](./records/anhui-2026-knowledge.md)、[数量、言语、资料及判断精选 70 题](./records/anhui-2026-review.md)和[判断补充 25 题](./records/anhui-2026-reasoning.md)。[分模块索引](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘)可直接跳到相关题组。
+
+## ChatGPT / Codex 练习记录
+
+| 试卷 | 得分 | 记录依据 |
+| --- | ---: | --- |
+| 2027 国考副省级 | **96** | 用户反馈 |
+| 2027 国考行政执法卷 | **99.2** | 用户反馈 |
+| 2027 国考地市级 | 待核 | 有 130 题草稿，未确认成绩 |
+| 2026 安徽省考 | **98.4** | 粉笔成绩页显示 123 / 125，判断推理 33 / 35，其余模块全对 |
+
+详细分项、用时和资料来源见[成绩记录](./records/chatgpt-fenbi-records.md)。行政执法第 102 题和地市级第 44 题的草稿与仓库参考答案存在差异，见[两处订正](./records/chatgpt-answer-drafts.md)。
+
+## 在 Codex 中安装和调用 ChatGPT 自动化包
+
+打开本仓库作为 Codex 工作区，或在 Codex 中输入下面的安装指令。也可把完整的 [fenbi-practice 目录](./.agents/skills/fenbi-practice)放到 `$CODEX_HOME/skills/`。安装后重启 Codex 以加载技能。
+
+```text
+$skill-installer 请安装 https://github.com/daniei-chen/gongkao/tree/main/.agents/skills/fenbi-practice
+```
+
+按需要选择一种调用方式。
+
+```text
+$fenbi-practice 在粉笔题库切换到言语理解的逻辑填空，取一组题，逐题标出上下文线索和近义词区别。
+$fenbi-practice 读取当前安徽行测练习，核对材料和原图，按题号给答案与简明解法，先不填答。
+$fenbi-practice 在当前练习分批填写已核对的答案，逐题回读，核对一致后交卷，记录分数和可确认的错题。
+```
+
+详见[浏览器操作与脚本示例](./.agents/skills/fenbi-practice/references/browser-adaptation.md)。离线解析、分批和审计使用 Python 3.10+ 标准库。Windows 前台辅助功能适配器需另装可选依赖，实际可用性取决于宿主浏览器、网页布局和主题。交卷由宿主按用户要求操作可见确认框。
 
 ---
 
-## 一、Antigravity（Gemini）三次做卷战绩
+## Antigravity（Gemini）三次做卷战绩
 
 > **执行主体**：全部三次做卷均由 **Antigravity（Gemini）** 独立完成解题与网页自动交卷。
 
@@ -32,13 +72,18 @@
 
 ---
 
-## 二、仓库目录结构
+## 仓库目录结构
 
 ```text
 gongkao/
 ├── README.md
 ├── .agents/
 │   └── skills/
+│       ├── fenbi-practice/                # ChatGPT / Codex 粉笔练习包
+│       │   ├── SKILL.md                   # 技能入口
+│       │   ├── agents/openai.yaml         # 显示名称、描述、默认调用提示
+│       │   ├── references/                # 浏览器操作、解题手册、27 道例题
+│       │   └── scripts/                   # 取题、计划、分批、回读、测试
 │       └── fenbi-exam-automation/        # Antigravity 粉笔网页自动化做题 Skill 包
 │           ├── SKILL.md                  # Skill 入口与 6 步标准化执行流
 │           ├── references/
@@ -60,13 +105,16 @@ gongkao/
 │           ├── 参考答案及解析.md
 │           └── images/                   # 行政执法卷新增图形推理与资料分析原图
 └── records/
+    ├── chatgpt-fenbi-records.md          # ChatGPT 四套练习记录与安徽卷索引
+    ├── chatgpt-answer-drafts.md          # 三套作答草稿与参考答案差异
+    ├── anhui-2026-*.md                   # 安徽卷 125 题复盘，分三篇
     ├── 2027-guokao-xingce-records.md     # Antigravity (Gemini) 三次做卷详细战绩与复盘
     └── screenshots/                      # 三张粉笔成绩单截图
 ```
 
 ---
 
-## 三、粉笔网页自动化 Skill 包（`fenbi-exam-automation`）
+## Antigravity 粉笔网页自动化 Skill 包（`fenbi-exam-automation`）
 
 仓库内置符合 Antigravity Workspace Discovery 规范的 [fenbi-exam-automation](./.agents/skills/fenbi-exam-automation/SKILL.md)，克隆本仓库并在工作区打开后，Antigravity 会自动发现并加载 `.agents/skills/fenbi-exam-automation/`；也可直接将该目录复制到全局 `~/.gemini/config/skills/` 下跨项目复用。
 
