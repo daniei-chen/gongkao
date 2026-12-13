@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>粉笔题库导航 · 离线查阅</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182d33;--muted:#53676d;--line:#dfe7e6;--green:#056d5f;--mint:#dff4ec;--paper:#f5f7f6}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #4496ed;outline-offset:3px}button:disabled{cursor:auto;opacity:.52}
+.wrap{width:min(1140px,92%);margin:auto}.flex{display:flex;align-items:center;gap:12px}.split{justify-content:space-between}
+header{background:#12393a;color:white;padding:29px 0 26px}
+.brand{gap:14px}h1{font-size:clamp(22px,3vw,29px);letter-spacing:.04em;line-height:1.35}
+.brand svg{height:44px;width:44px;flex:none}.sub{color:#c0d8d7;font-size:13px;margin-top:3px}
+.status{font-size:13px;color:#d4eae6;text-align:right}.status b{color:#91e1bf;font-weight:500}
+.search{margin-top:22px;padding:0 16px;background:white;color:var(--muted);border-radius:11px;gap:10px}
+.search:focus-within{box-shadow:0 0 0 3px #8edcc8}.search svg{width:21px;flex:none}
+input[type=search]{min-width:0;padding:13px 0;width:100%;outline:0;border:0;color:var(--ink);font-size:16px;background:transparent}
+input::placeholder{color:#687f81}.reset{white-space:nowrap;font-size:14px;color:var(--green);padding:6px 0 6px 12px;border-left:1px solid var(--line)}
+.toolbar{border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:2}
+.modes{gap:24px}.modes button{display:flex;align-items:center;gap:8px;padding:14px 0 12px;border-bottom:3px solid transparent;color:var(--muted)}
+.modes button[aria-pressed=true]{color:var(--green);border-color:var(--green);font-weight:650}
+.number{font-size:13px;font-variant-numeric:tabular-nums;padding:0 7px;border-radius:6px;background:var(--paper)}
+[aria-pressed=true] .number{background:var(--mint)}.hint{font-size:13px;color:var(--muted)}
+main.wrap{display:grid;grid-template-columns:218px minmax(0,1fr);gap:30px;align-items:start;margin-top:26px;margin-bottom:60px}
+aside{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto}
+aside h2{font-size:13px;margin:0 12px 8px;color:var(--muted);font-weight:500}
+#groups button{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;width:100%;border-radius:8px;text-align:left;gap:6px}
+#groups button:hover{background:#e9f0ee}#groups [aria-pressed=true],#groups [aria-pressed=true]:hover{background:var(--mint);color:var(--green);font-weight:650}
+#groups span{font-size:13px;font-variant-numeric:tabular-nums}#groupSelect{display:none}
+select{border:1px solid #cfdad9;padding:7px 10px;border-radius:8px;background:white;font-size:14px;max-width:100%}
+.results{min-width:0}.heading{flex-wrap:wrap;gap:8px}.heading h2{font-size:21px}.heading span{font-size:14px;color:var(--muted);margin-left:10px;font-weight:400}
+#legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:12px 0 17px}
+.tag{display:inline-block;font-size:12px;line-height:1.6;padding:2px 8px;background:var(--mint);color:#055d50;border-radius:5px;white-space:nowrap;font-weight:550;margin-right:7px;vertical-align:2px}
+[data-tag=入口]{color:#885312;background:#fff0d4}[data-tag=留存],[data-tag=分支],[data-tag=模块]{color:#445994;background:#e8edff}
+[data-tag=末级],[data-tag=全部]{color:var(--muted);background:#edf2f2}
+#list{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.section{background:#eaf0ed;font-size:14px;font-weight:600;padding:9px 20px;color:#385650}
+article{padding:17px 20px;overflow-wrap:anywhere}article+article{border-top:1px solid #e8eeee}article:hover{background:#fcfdfc}
+h3{font-size:17px;line-height:1.55}.route{color:var(--green);font-size:14px;margin-top:5px}
+.note{font-size:14px;color:var(--muted);margin-top:5px}.topic{padding:12px 20px}.topic .route{color:#48645f;margin-top:2px}
+.action{color:var(--green);background:white;border:1px solid #c8ded7;border-radius:7px;padding:5px 11px;font-size:13px;flex:none}
+.action:hover{background:var(--mint);border-color:#acd2c6}#empty{text-align:center;padding:44px 12px}
+#empty button{margin-top:12px}footer{font-size:13px;color:var(--muted);padding:18px 2px;gap:10px;flex-wrap:wrap}
+footer a{color:var(--green)}dialog{border:none;border-radius:16px;padding:24px;width:min(510px,92vw);color:var(--ink)}
+dialog::backdrop{background:#142f3280}dialog h2{font-size:20px}#close{font-size:23px;padding:0 6px;line-height:1.3}
+#phrase{margin:18px 0;padding:14px;border-radius:10px;background:var(--paper);user-select:all;overflow-wrap:anywhere}
+#copy{padding:8px 14px;border-radius:8px;background:var(--green);font-weight:550;color:white;white-space:nowrap}
+@media(max-width:820px){
+ main.wrap{display:block;margin-top:16px}aside{position:static;margin-bottom:14px;max-height:none}
+ #groups,aside h2,.toolbar .hint{display:none}#groupSelect{display:block;width:100%}.modes{gap:22px}
+}
+@media(max-width:560px){
+ header{padding:18px 0 16px}.brand{gap:10px}.brand svg{width:36px;height:36px}.status{font-size:12px}.sub{font-size:12px}
+ .search{margin-top:16px;padding:0 11px;gap:7px}.search svg{width:17px}.reset{font-size:13px;padding-left:8px}
+ input[type=search]{padding:11px 0}.heading h2{font-size:18px}.heading span{margin-left:7px;font-size:13px}
+ .modes{width:100%;justify-content:space-around;gap:4px}.modes button{padding:11px 0 10px;font-size:14px;gap:5px}
+ article,.topic,.section{padding:12px 13px}.section{padding-block:8px}h3{font-size:16px}.action{padding:4px 8px}
+ #legend{gap:6px 12px;font-size:12px}#legend .tag{margin-right:4px}.tag{vertical-align:1px}
+ dialog{padding:18px}dialog .flex{flex-wrap:wrap}
+}
+</style>
+<header id="top">
+  <div class="wrap">
+    <div class="flex split">
+      <div class="flex brand">
+        <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#a4efd1"/>
+          <path d="M22 8v28M13 12h17l5 5-5 5H13zM31 25H14l-5 5 5 5h17z" stroke="#12393a" stroke-linejoin="round" stroke-width="2.4" fill="#a4efd1"/>
+        </svg>
+        <div><h1>粉笔题库导航</h1><p class="sub" id="scope"></p></div>
+      </div>
+      <p class="status"><b>离线查阅</b><br><span id="date"></span></p>
+    </div>
+    <div class="search flex" role="search">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input id="query" aria-label="搜索功能和行测题型" type="search" autocomplete="off" placeholder="搜索功能或题型，如 安徽模拟卷、图推、逻填 搭配" spellcheck="false">
+      <button class="reset" id="reset">清空筛选</button>
+    </div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="切换索引">
+  <div class="wrap flex split">
+    <div class="modes flex">
+      <button id="pages">页面功能 <span class="number" id="nPages"></span></button>
+      <button id="topics">行测题型 <span class="number" id="nTopics"></span></button>
+    </div>
+    <p class="hint">用空格组合关键词，例如「逻辑填空 搭配」</p>
+  </div>
+</nav>
+<main class="wrap">
+  <aside><h2 id="groupLabel">分类筛选</h2><div id="groups"></div><select id="groupSelect" aria-label="选择区域或模块"></select></aside>
+  <section class="results" aria-labelledby="heading">
+    <div class="heading flex split">
+      <h2 id="heading" aria-live="polite"></h2>
+      <select id="filter" aria-label="选择证据或节点类型"></select>
+    </div>
+    <div id="legend"></div>
+    <div id="list"></div>
+    <div id="empty" hidden><p>未找到匹配项，可减少关键词或清空筛选。</p><button class="action">清空筛选</button></div>
+    <noscript>请在浏览器中允许本地脚本，以便使用离线索引。</noscript>
+    <footer class="flex split"><p>路径以粉笔当前页面为准。查阅与复制均不会操作粉笔账号。</p><a href="#top">返回顶部 ↑</a></footer>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="flex split"><h2 id="dialogTitle">可以这样问 ChatGPT</h2><button id="close" aria-label="关闭">×</button></div>
+  <p id="phrase"></p>
+  <div class="flex split"><p class="hint" id="status" role="status"></p><button id="copy">复制问法</button></div>
+</dialog>
+<script id="source" type="application/json">{"pages":[["首页","识别题库","顶栏 → 题库 → 公考笔试","核对当前考试、地区类别和科目，首页默认地区随账号变化","直连"],["首页","切换考试","公考笔试旁的地区类别 → 切换考试","看已添加考试，关闭弹窗可返回原页","直连"],["首页","管理考试","切换考试 → 编辑、添加新考试","涉及考试配置，浏览时保留原列表","入口"],["首页","行测与申论切换","题库 → 行测或申论","首先看科目高亮，再等自定义刷题或片段批改及对应的树出现","直连"],["首页","会员权益","科目旁会员卡 → App 开通提示","行测和申论的提示不同，未验证购买流程","入口"],["首页","站外与跨栏目导航","顶栏 → 首页、课程、关于粉笔、下载客户端、投资者关系、头像，考试栏 → 粉笔魔方","离开题库前保留练习，头像及跨栏目页面未展开","入口"],["首页","服务与协议","页脚 → 关于我们、联系我们、加入粉笔、企业报道、法律声明、隐私协议、用户协议、下载 App、客服与举报","联系与下载入口不属于题目列表","入口"],["搜索","切换搜索对象","首页右上 → 试题下拉 → 试题或试卷","切换模式后可能保留旧词，覆盖输入并复核","直连"],["搜索","查试题","行测 → 试题 → 输入增长率 → 回车","等新标签显示科目、试题和关键词。命中摘要可能含材料、问题、来源及题源序号","直连"],["搜索","区分真题和模拟题","试题结果 → 全部、真题、模拟题","实测从全部切到模拟题，核对来源变化。摘要中的高亮会拆开文字","直连"],["搜索","查试卷","行测 → 试卷 → 输入安徽 → 回车","结果包含年份、地区、完整卷名与难度。列表可能不按年份排序","直连"],["搜索","结果分页和条目","试题或试卷结果 → 列表及底部页码","两种搜索共用路径。未点击题目或试卷，摘要可能缺少选项和图表","入口"],["行测快捷卡","快速练习","行测 → 蓝色快速练习","可能新开题组。只找入口时到卡片为止","入口"],["行测快捷卡","历年试卷","行测 → 绿色历年试卷","等推荐、国考、安徽等分类及卷名加载","直连"],["行测快捷卡","智能组卷","行测 → 黄色智能组卷 → 设置出题年份","可见不限、近5年、近10年。取消回首页","直连"],["行测快捷卡","生成试卷","智能组卷 → 生成试卷","只看设置时不生成新卷","入口"],["自定义刷题","模式","行测专项区 → 自定义刷题 → 设置出题模式","可见做题模式、背题模式，提示上次未完成题组不受影响","直连"],["自定义刷题","出题年份","自定义刷题 → 出题年份","不限、近3年、近5年、近10年。近3年选项在本弹窗可见","直连"],["自定义刷题","地区筛选","自定义刷题 → 不限地区、屏蔽地区","屏蔽地区展开输入框、已选计数及33项，含国考、安徽、广州、深圳。选中表示排除，想练安徽题时不要屏蔽安徽。已取消","直连"],["自定义刷题","出题难度","自定义刷题 → 出题难度","两个滑块限定正确率 0% 至 100% 内的范围，和套卷难度数值分开读","直连"],["自定义刷题","统一题量","自定义刷题 → 每组题的数量 → 统一题量","选项从5到40，每档相差5题","直连"],["自定义刷题","分模块题量","每组题的数量 → 按考点设置","展开六个模块各自的题量，取消可退出弹窗","直连"],["自定义刷题","保存配置","自定义刷题 → 保存","浏览时已取消，未验证保存后如何生效","入口"],["行测专项","展开和收起","模块名左侧展开图标 → 逐层展开子项","共六个根，最深四层。逐层读父级、子项、进度及同一行的操作","直连"],["行测专项","政治理论","行测 → 政治理论 → 新思想、时事政治、毛中特、马克思主义","模块含根共33条路径，另有本模块的全部","直连"],["行测专项","常识判断","行测 → 常识判断 → 经济常识、法律常识、科技常识、人文常识、地理国情","模块含根共31条路径，先限定常识判断","直连"],["行测专项","数量关系","行测 → 数量关系 → 数学运算 → 工程问题、行程问题、概率问题等","模块含根共48条路径，注意最值问题与函数最值问题","直连"],["行测专项","言语理解与表达","行测 → 言语理解与表达 → 逻辑填空、片段阅读、语句表达","模块含根共50条路径。逻辑填空下有实词、成语、混搭、词的辨析、语境分析","直连"],["行测专项","逻辑填空之搭配对象","言语理解与表达 → 逻辑填空 → 词的辨析 → 词的辨析-搭配对象","同级还有词义侧重、感情色彩和程度轻重","直连"],["行测专项","逻辑填空之转折关系","言语理解与表达 → 逻辑填空 → 语境分析 → 关联关系-转折关系","末级含前缀，保留完整名称","直连"],["行测专项","判断推理","行测 → 判断推理 → 图形推理、定义判断、类比推理、逻辑判断","模块含根共96条路径。图形推理下有位置规律、空间类、黑白块类等","直连"],["行测专项","资料分析","行测 → 资料分析 → 增长率 → 一般、混合、间隔、年均增长率","模块含根共44条路径。同层可按材料形式或计算考点定位","直连"],["行测专项","同名题型","限定模块和父级 → 全部或特殊问法","全部在六个根下分别出现，特殊问法也有多处，按完整路径核验","直连"],["行测专项","开始专项训练","完整考点所在行 → 去练习","展开时避开右侧按钮，新开题组后须另核对题型与进度","入口"],["行测套卷","推荐和分类","历年试卷 → 推荐","一级栏本次共39项。推荐行可混合不同地区，按完整卷名筛选","直连"],["行测套卷","国考真题","历年试卷 → 国考 → 逐行找年份与卷别","同年有副省级、地市级、行政执法卷，保留网友回忆版等后缀","直连"],["行测套卷","安徽真题","历年试卷 → 第一栏安徽","等高亮、套数和首条安徽卷名同时对应。避免命中省考模拟题的第二栏","直连"],["行测套卷","安徽历年卷翻页","第一栏安徽 → 底部第2页","核对页码及首条卷名变化，跨页保留完整年份","直连"],["行测套卷","国考模拟题","历年试卷 → 国考模拟题","读取模拟卷名称和期次，国考真题另有分类","直连"],["行测套卷","安徽模拟卷","第一栏省考模拟题 → 第二栏安徽","同屏可能有两个安徽。确认两层高亮，并从列表核对安徽模拟卷名","直连"],["行测套卷","练习状态","卷名行 → 难度、未完成、完成次数","完成次数不代表分数，同卷可另有进行中的场次","直连"],["行测套卷","打开卷面","套卷列表 → 目标试卷行","先核对年份、地区、卷别、已有进度，本次浏览未点开新卷","入口"],["模考活动","限时模考场次","首页限时模考横幅 → 场次详情","读取当期时间、倒计时、考试说明与考场区域，活动信息可能变化","直连"],["模考活动","排名规则","限时模考 → 排名规则提示","本期依次显示试卷正确率、用时、付费时间。点击周边会进入活动详情","直连"],["模考活动","报名和票种","赛事详情 → 报名参赛、单场票、周票、立即支付","仅核对文案，未报名或付款","入口"],["模考活动","历史考试","赛事详情 → 历史考试 → 立即查看","提示仅练习，无排名奖励。与个人练习历史分开","入口"],["模考活动","进入考场和开始考试","限时模考 → 进入考场，模考大赛卡 → 开始考试","未进入考试，赛事倒计时与个人练习计时分开","入口"],["练习历史","首页最近记录","首页右栏 → 练习历史 → 全部","本次首页仅见最近四行，已完成及继续做题可并存","直连"],["练习历史","专项练习结果","练习历史 → 练习","核对难度、日期、共几题及答对几题。保留原单位，不推算平台分数","直连"],["练习历史","套卷百分制成绩","练习历史 → 试卷","核对完整卷名、日期、分数和满分。难度与日期在页面文本中可能连写","直连"],["练习历史","同卷多场定位","试卷 → 唯一匹配的已完成成绩行 → 得分数据","同名同日可有不同成绩，打开后再核对标题和得分。重复匹配时保留候选","直连"],["练习历史","恢复作答","记录行 → 继续做题","查战绩时跳过，无成绩的记录保留原状","入口"],["练习历史","批量管理","练习历史 → 批量管理","未选择记录或执行批量操作","入口"],["用户报告","个人学习总览","首页 → 预测分 → 用户报告","粉笔预测分、排名、答题数量和正确率是个人汇总，查单场得分走历史","直连"],["用户报告","能力分析","用户报告 → 能力分析","按六个模块对照我的正确率与目标正确率，保留各自单位","直连"],["用户报告","预测分趋势图","用户报告 → 预测分趋势图","已切换图表，精确日期和数值需要可见标注，未提取曲线数据","直连"],["个人题库","个人区导航","首页右栏 → 预测分、错题、笔记或收藏","进入后可在练习历史、用户报告、我的错题、我的笔记、我的收藏之间切换","直连"],["个人题库","排序和时间范围","我的错题、我的笔记或我的收藏 → 题目排序方式、录入时间","错题实测新添加在前或在后、最近7天、最近30天、起止时间。其他两页可见筛选栏","直连"],["个人题库","我的错题","首页错题 → 我的错题 → 判断推理标题","展开图形推理、定义判断、类比推理、逻辑判断和题数，保留现有记录","直连"],["个人题库","错题移除规则","我的错题 → 订正正确自动移除错题","查看当前开关后再评估练习的影响，本次未改开关","入口"],["个人题库","我的笔记","首页笔记 → 我的笔记 → 言语理解与表达","本次只见部分根模块，展开后有逻辑填空、片段阅读、语句表达。重复显示和零题行不累计","直连"],["个人题库","我的收藏","首页收藏 → 我的收藏 → 判断推理标题","展开图形推理、定义判断、类比推理、逻辑判断及题数。切换后旧树会短暂留在屏幕上","直连"],["个人题库","按记录练习","我的错题或我的收藏 → 对应模块 → 开始练习","未新开题组。本次笔记页未见同样的开始练习按钮","入口"],["练习卷面","计时和顶栏","卷面 → 计时、暂停、返回、卷名、设置、下载、交卷","仅识别控件，未验证设置、暂停或离开行为","留存"],["练习卷面","题块与工具","模块题量 → 题号 → 单选题 → 选项","图钉、笔、星形图标需另看提示。题号导航和题量不计为新题","留存"],["练习卷面","材料组与图表","左侧材料 → 右侧组内题号 → 当前题块","材料、题目可分别滚动，按题号绑定材料和图片。检查跨题边界","留存"],["练习卷面","图形题填答","图形选项 → 字母对应的单选控件","点击图片可能触发预览。填答后回读本题的实际选中项","留存"],["练习卷面","答题卡与续答","答题卡 → 已答数、总数及空题 → 逐题核对","以实际空题号续答。改选时已答总数可保持不变","留存"],["练习卷面","交卷确认","顶栏交卷 → 确认交卷？ → 取消或确认","已留存的确认框仅含提示与按钮。卷名、未答数和逐题实选要提前核对","留存"],["练习卷面","交卷成功与恢复","成功提示 → 得分数据、考试情况","确认只执行一次，状态不明时查同场历史，避免重复提交","留存"],["成绩解析","单场得分","已交试卷 → 得分数据 → 我的得分、总用时","另有难度、最高分、平均分、已击败考生和得分分布图，按标签取值","直连"],["成绩解析","全卷和分项统计","考试情况 → 行测 → 六模块 → 考点","答对、答错、未答之和应等于共计。细分考点可重叠，不按子行累加","直连"],["成绩解析","答题卡与错题","按模块查题号 → 同题的你的答案、正确答案","易错项和全站正确率是平台统计，答对的题可能没有你的答案标签","直连"],["成绩解析","报告题号与来源题号","题块开头的序号 → 解析 → 考点、来源","以本场题号记错题。题源卷的原始序号可能与报告不同，单独标注","直连"],["成绩解析","单题表现","题号 → 正确答案区 → 答题用时、易错项、解析","读取时间单位，别把单题用时当整卷用时","直连"],["成绩解析","讨论与笔记","解析下方 → 题目讨论、我也说两句、笔记","未发布讨论或修改笔记","入口"],["成绩解析","设置和下载","报告顶栏 → 设置或下载","只核对入口，未下载或改变显示设置","入口"],["申论","三张快捷卡","首页 → 申论 → 历年试卷、单题批改、套卷批改","三张图卡的顺序和含义与行测不同，先读图中文字","直连"],["申论","片段批改之摘抄","片段批改 → 摘抄","展开全部、段落首尾处、观点句中、关联词前后、其他","直连"],["申论","片段批改之概括归纳","片段批改 → 概括归纳","展开全部、事例描述、数据资料、冗长表述、其他","直连"],["申论","片段批改之分析推导","片段批改 → 分析推导","展开全部、问题推对策、其他。同名的全部与其他须限定上级","直连"],["申论","历年试卷与主题","申论 → 绿色历年试卷 → 推荐、小模考、国考或地方","卷名含主题、地区、年份和卷别，安徽需分 A、B、C 类。另见广州、深圳、选调生、公安招警和公检法","直连"],["申论","批改服务","申论 → 单题批改或套卷批改","未提交作文、开启批改或消耗权益。行测单选脚本不适用于主观题","入口"]],"topics":[["政治理论"],["政治理论","全部"],["政治理论","新思想"],["政治理论","新思想","新思想总论"],["政治理论","新思想","五位一体建设"],["政治理论","新思想","五位一体建设","经济建设"],["政治理论","新思想","五位一体建设","政治建设"],["政治理论","新思想","五位一体建设","文化建设"],["政治理论","新思想","五位一体建设","社会建设"],["政治理论","新思想","五位一体建设","生态文明建设"],["政治理论","新思想","其他建设"],["政治理论","时事政治"],["政治理论","时事政治","重要文件"],["政治理论","时事政治","重要会议讲话"],["政治理论","时事政治","重要事件"],["政治理论","时事政治","时事政治-其他"],["政治理论","毛中特"],["政治理论","毛中特","党的基本知识"],["政治理论","毛中特","党的基本知识","党的历史"],["政治理论","毛中特","党的基本知识","党章党纪"],["政治理论","马克思主义"],["政治理论","马克思主义","马克思主义哲学"],["政治理论","马克思主义","马克思主义哲学","总论"],["政治理论","马克思主义","马克思主义哲学","唯物论"],["政治理论","马克思主义","马克思主义哲学","唯物辩证法"],["政治理论","马克思主义","马克思主义哲学","认识论"],["政治理论","马克思主义","马克思主义哲学","唯物史观"],["政治理论","马克思主义","马克思主义哲学","哲学-其他"],["政治理论","马克思主义","马克思主义政治经济学"],["政治理论","马克思主义","马克思主义政治经济学","商品经济"],["政治理论","马克思主义","马克思主义政治经济学","资本主义制度"],["政治理论","马克思主义","马克思主义政治经济学","政治经济学-其他"],["政治理论","马克思主义","科学社会主义"],["常识判断"],["常识判断","全部"],["常识判断","经济常识"],["常识判断","经济常识","市场经济"],["常识判断","经济常识","宏观经济与调控政策"],["常识判断","经济常识","国际经济及组织"],["常识判断","经济常识","微观经济"],["常识判断","法律常识"],["常识判断","法律常识","法理学"],["常识判断","法律常识","宪法"],["常识判断","法律常识","行政法"],["常识判断","法律常识","民法典"],["常识判断","法律常识","刑法"],["常识判断","法律常识","诉讼法"],["常识判断","法律常识","劳动法和经济法"],["常识判断","法律常识","其他法律法规"],["常识判断","科技常识"],["常识判断","科技常识","物理常识"],["常识判断","科技常识","化学常识"],["常识判断","科技常识","生物常识"],["常识判断","科技常识","科技理论与常识"],["常识判断","科技常识","生活常识"],["常识判断","人文常识"],["常识判断","人文常识","中国历史"],["常识判断","人文常识","文学常识"],["常识判断","人文常识","文化常识"],["常识判断","地理国情"],["常识判断","地理国情","自然地理"],["常识判断","地理国情","中国地理"],["常识判断","地理国情","世界地理"],["常识判断","地理国情","其他"],["数量关系"],["数量关系","全部"],["数量关系","数学运算"],["数量关系","数学运算","工程问题"],["数量关系","数学运算","工程问题","给完工时间型"],["数量关系","数学运算","工程问题","给效率比例型"],["数量关系","数学运算","工程问题","给具体单位型"],["数量关系","数学运算","工程问题","工程问题-其他"],["数量关系","数学运算","最值问题"],["数量关系","数学运算","最值问题","非典型最值问题"],["数量关系","数学运算","最值问题","最不利构造"],["数量关系","数学运算","最值问题","构造数列"],["数量关系","数学运算","最值问题","多集合反向构造"],["数量关系","数学运算","和差倍比问题"],["数量关系","数学运算","数列问题"],["数量关系","数学运算","行程问题"],["数量关系","数学运算","行程问题","火车过桥"],["数量关系","数学运算","行程问题","平均速度"],["数量关系","数学运算","行程问题","普通行程"],["数量关系","数学运算","行程问题","相遇追及"],["数量关系","数学运算","行程问题","流水行船"],["数量关系","数学运算","行程问题","行程问题-其他"],["数量关系","数学运算","几何问题"],["数量关系","数学运算","几何问题","几何公式类-平面图形"],["数量关系","数学运算","几何问题","几何公式类-立体图形"],["数量关系","数学运算","几何问题","几何结论类-相似图形"],["数量关系","数学运算","几何问题","几何结论类-三角形相关"],["数量关系","数学运算","几何问题","几何结论类-几何小题型"],["数量关系","数学运算","几何问题","几何其他题型"],["数量关系","数学运算","排列组合问题"],["数量关系","数学运算","排列组合问题","基础排列组合"],["数量关系","数学运算","排列组合问题","相邻问题"],["数量关系","数学运算","排列组合问题","不相邻问题"],["数量关系","数学运算","排列组合问题","同素分堆问题"],["数量关系","数学运算","排列组合问题","环形排列问题"],["数量关系","数学运算","排列组合问题","错位排列"],["数量关系","数学运算","排列组合问题","排列组合问题-其他"],["数量关系","数学运算","概率问题"],["数量关系","数学运算","概率问题","给情况求概率"],["数量关系","数学运算","概率问题","给概率求概率"],["数量关系","数学运算","概率问题","概率问题-其他"],["数量关系","数学运算","经济利润问题"],["数量关系","数学运算","函数最值问题"],["数量关系","数学运算","不定方程问题"],["数量关系","数学运算","不定方程问题","普通不定方程"],["数量关系","数学运算","不定方程问题","不定方程组"],["数量关系","数学运算","统筹规划问题"],["数量关系","数学运算","分段计算问题"],["言语理解与表达"],["言语理解与表达","全部"],["言语理解与表达","逻辑填空"],["言语理解与表达","逻辑填空","实词填空"],["言语理解与表达","逻辑填空","成语填空"],["言语理解与表达","逻辑填空","混搭填空"],["言语理解与表达","逻辑填空","词的辨析"],["言语理解与表达","逻辑填空","词的辨析","词的辨析-词义侧重"],["言语理解与表达","逻辑填空","词的辨析","词的辨析-搭配对象"],["言语理解与表达","逻辑填空","词的辨析","词的辨析-感情色彩"],["言语理解与表达","逻辑填空","词的辨析","词的辨析-程度轻重"],["言语理解与表达","逻辑填空","语境分析"],["言语理解与表达","逻辑填空","语境分析","关联关系-转折关系"],["言语理解与表达","逻辑填空","语境分析","关联关系-因果关系"],["言语理解与表达","逻辑填空","语境分析","关联关系-并列关系"],["言语理解与表达","逻辑填空","语境分析","对应关系-解释说明"],["言语理解与表达","逻辑填空","语境分析","对应关系-形象表达"],["言语理解与表达","逻辑填空","语境分析","对应关系-主题词"],["言语理解与表达","逻辑填空","语境分析","对应关系-前后呼应"],["言语理解与表达","片段阅读"],["言语理解与表达","片段阅读","中心理解题"],["言语理解与表达","片段阅读","中心理解题","关联词-转折"],["言语理解与表达","片段阅读","中心理解题","关联词-因果"],["言语理解与表达","片段阅读","中心理解题","关联词-对策"],["言语理解与表达","片段阅读","中心理解题","关联词-并列"],["言语理解与表达","片段阅读","中心理解题","主题词"],["言语理解与表达","片段阅读","中心理解题","分述句特征-举例子"],["言语理解与表达","片段阅读","中心理解题","分述句特征-数据资料"],["言语理解与表达","片段阅读","中心理解题","分述句特征-多角度论述"],["言语理解与表达","片段阅读","中心理解题","分述句特征-引入铺垫"],["言语理解与表达","片段阅读","中心理解题","分述句特征-其他"],["言语理解与表达","片段阅读","中心理解题","特殊问法"],["言语理解与表达","片段阅读","细节判断题"],["言语理解与表达","片段阅读","标题填入题"],["言语理解与表达","片段阅读","词句理解题"],["言语理解与表达","片段阅读","词句理解题","实词"],["言语理解与表达","片段阅读","词句理解题","代词"],["言语理解与表达","片段阅读","词句理解题","句子"],["言语理解与表达","语句表达"],["言语理解与表达","语句表达","语句排序题"],["言语理解与表达","语句表达","语句排序题","确定首句-首句特征"],["言语理解与表达","语句表达","语句排序题","确定首句-非首句特征"],["言语理解与表达","语句表达","语句排序题","确定捆绑"],["言语理解与表达","语句表达","语句排序题","确定顺序"],["言语理解与表达","语句表达","语句排序题","确定尾句"],["言语理解与表达","语句表达","语句填空题"],["言语理解与表达","语句表达","语句填空题","横线在中间"],["言语理解与表达","语句表达","语句填空题","横线在结尾"],["言语理解与表达","语句表达","语句填空题","横线在开头"],["言语理解与表达","语句表达","接语选择题"],["判断推理"],["判断推理","全部"],["判断推理","图形推理"],["判断推理","图形推理","位置规律"],["判断推理","图形推理","位置规律","位置规律-平移"],["判断推理","图形推理","位置规律","位置规律-旋转"],["判断推理","图形推理","位置规律","位置规律-综合"],["判断推理","图形推理","位置规律","位置规律-翻转"],["判断推理","图形推理","样式规律"],["判断推理","图形推理","样式规律","样式规律-黑白运算"],["判断推理","图形推理","样式规律","样式规律-加减同异"],["判断推理","图形推理","样式规律","样式规律-遍历"],["判断推理","图形推理","属性规律"],["判断推理","图形推理","属性规律","属性规律-对称性"],["判断推理","图形推理","属性规律","属性规律-曲直性"],["判断推理","图形推理","属性规律","属性规律-复合"],["判断推理","图形推理","属性规律","属性规律-开闭性"],["判断推理","图形推理","数量规律"],["判断推理","图形推理","数量规律","数量规律-点"],["判断推理","图形推理","数量规律","数量规律-线"],["判断推理","图形推理","数量规律","数量规律-面"],["判断推理","图形推理","数量规律","数量规律-角"],["判断推理","图形推理","数量规律","数量规律-复合"],["判断推理","图形推理","数量规律","数量规律-素"],["判断推理","图形推理","特殊规律"],["判断推理","图形推理","特殊规律","特殊规律-图形间关系"],["判断推理","图形推理","特殊规律","特殊规律-功能元素"],["判断推理","图形推理","空间类"],["判断推理","图形推理","空间类","空间类-三视图"],["判断推理","图形推理","空间类","空间类-空间重构-六面体"],["判断推理","图形推理","空间类","空间类-多面体折叠"],["判断推理","图形推理","空间类","空间类-空间重构-四面体"],["判断推理","图形推理","空间类","空间类-截面图"],["判断推理","图形推理","空间类","空间类-立体拼合"],["判断推理","图形推理","文字/字母/数字类"],["判断推理","图形推理","黑白块类"],["判断推理","定义判断"],["判断推理","定义判断","单定义"],["判断推理","定义判断","单定义","主客体"],["判断推理","定义判断","单定义","大前提"],["判断推理","定义判断","单定义","方式目的"],["判断推理","定义判断","单定义","原因结果"],["判断推理","定义判断","单定义","故事类"],["判断推理","定义判断","单定义","单定义-其他句式"],["判断推理","定义判断","单定义","拆词"],["判断推理","定义判断","多定义"],["判断推理","定义判断","多定义","常规问法"],["判断推理","定义判断","多定义","特殊问法"],["判断推理","类比推理"],["判断推理","类比推理","语义关系"],["判断推理","类比推理","语义关系","语义关系-近义关系"],["判断推理","类比推理","语义关系","语义关系-反义关系"],["判断推理","类比推理","语义关系","语义关系-比喻象征义"],["判断推理","类比推理","语义关系","语义-其他"],["判断推理","类比推理","逻辑关系"],["判断推理","类比推理","逻辑关系","逻辑关系-包容关系"],["判断推理","类比推理","逻辑关系","逻辑关系-对应关系"],["判断推理","类比推理","逻辑关系","逻辑关系-并列关系"],["判断推理","类比推理","逻辑关系","逻辑关系-全同关系"],["判断推理","类比推理","逻辑关系","逻辑关系-交叉关系"],["判断推理","类比推理","语法关系"],["判断推理","类比推理","拆分思维"],["判断推理","逻辑判断"],["判断推理","逻辑判断","加强题型"],["判断推理","逻辑判断","加强题型","搭桥"],["判断推理","逻辑判断","加强题型","必要条件"],["判断推理","逻辑判断","加强题型","补充论据"],["判断推理","逻辑判断","加强题型","加强选非题"],["判断推理","逻辑判断","加强题型","加强-实验类"],["判断推理","逻辑判断","削弱题型"],["判断推理","逻辑判断","削弱题型","削弱论点"],["判断推理","逻辑判断","削弱题型","拆桥"],["判断推理","逻辑判断","削弱题型","削弱论据"],["判断推理","逻辑判断","削弱题型","因果倒置"],["判断推理","逻辑判断","削弱题型","他因削弱"],["判断推理","逻辑判断","削弱题型","削弱选非题"],["判断推理","逻辑判断","削弱题型","削弱-实验类"],["判断推理","逻辑判断","翻译推理"],["判断推理","逻辑判断","翻译推理","常规翻译"],["判断推理","逻辑判断","翻译推理","集合推理"],["判断推理","逻辑判断","翻译推理","推理形式"],["判断推理","逻辑判断","真假推理"],["判断推理","逻辑判断","真假推理","只有一真/一假"],["判断推理","逻辑判断","真假推理","两真两假"],["判断推理","逻辑判断","真假推理","真假推理-其他"],["判断推理","逻辑判断","组合排列-单题"],["判断推理","逻辑判断","组合排列-单题","排除法"],["判断推理","逻辑判断","组合排列-单题","代入法"],["判断推理","逻辑判断","组合排列-单题","从最大信息开始推"],["判断推理","逻辑判断","组合排列-单题","假设"],["判断推理","逻辑判断","组合排列-单题","框架题"],["判断推理","逻辑判断","组合排列-单题","从确定信息开始推"],["判断推理","逻辑判断","组合排列-单题","组合排列-单题-其他"],["判断推理","逻辑判断","日常结论"],["判断推理","逻辑判断","原因解释"],["判断推理","逻辑判断","论证结构"],["资料分析"],["资料分析","全部"],["资料分析","文字资料"],["资料分析","统计表"],["资料分析","统计图"],["资料分析","综合资料"],["资料分析","简单计算"],["资料分析","简单计算","直接找数"],["资料分析","简单计算","简单加减计算"],["资料分析","简单计算","排序类"],["资料分析","比重问题"],["资料分析","比重问题","现期比重"],["资料分析","比重问题","基期比重"],["资料分析","比重问题","两期比重"],["资料分析","比重问题","混合比重"],["资料分析","平均数问题"],["资料分析","平均数问题","基期平均数"],["资料分析","平均数问题","现期平均数"],["资料分析","平均数问题","平均数的增长率"],["资料分析","平均数问题","平均数的增长量"],["资料分析","平均数问题","两期平均数比较"],["资料分析","倍数与比值相关"],["资料分析","倍数与比值相关","比值计算"],["资料分析","倍数与比值相关","基期倍数"],["资料分析","倍数与比值相关","现期倍数"],["资料分析","倍数与比值相关","比值比较"],["资料分析","倍数与比值相关","倍数比较"],["资料分析","综合分析"],["资料分析","基期与现期"],["资料分析","基期与现期","基期计算"],["资料分析","基期与现期","基期比较"],["资料分析","基期与现期","间隔基期"],["资料分析","基期与现期","基期和差"],["资料分析","基期与现期","现期计算"],["资料分析","增长率"],["资料分析","增长率","一般增长率"],["资料分析","增长率","混合增长率"],["资料分析","增长率","间隔增长率"],["资料分析","增长率","年均增长率"],["资料分析","增长量"],["资料分析","增长量","增长量计算"],["资料分析","增长量","增长量比较"],["资料分析","增长量","间隔增长量"],["资料分析","增长量","年均增长量"]],"date":"2026-12-13","aliases":{"政治":"政治理论","政理":"政治理论","常识":"常识判断","数量":"数量关系","言语":"言语理解与表达","言语理解":"言语理解与表达","判断":"判断推理","资料":"资料分析","资分":"资料分析","马哲":"马克思主义哲学","时政":"时事政治","数运":"数学运算","排列组合":"排列组合问题","工程":"工程问题","行程":"行程问题","概率":"概率问题","几何":"几何问题","逻填":"逻辑填空","选词填空":"逻辑填空","片段":"片段阅读","主旨":"中心理解题","主旨概括":"中心理解题","语句排序":"语句排序题","图推":"图形推理","类比":"类比推理","定义":"定义判断","逻判":"逻辑判断","加强":"加强题型","削弱":"削弱题型","比重":"比重问题","平均数":"平均数问题","倍数":"倍数与比值相关"}}</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const source = JSON.parse($('source').textContent);
+const sections = {
+  pages: {name:'页面功能', group:'区域', filter:'证据', labels:{直连:'现场查看',入口:'仅见入口',留存:'留存截图'}},
+  topics: {name:'行测题型', group:'模块', filter:'类型', labels:{模块:'一级目录',分支:'有下级',全部:'模块内的全部题型',末级:'无下级'}}
+};
+const join = path => path.join('  ›  ');
+const parents = new Set(source.topics.map(path => join(path.slice(0,-1))));
+const rows = {
+  pages: source.pages.map(([group,title,route,note,type])=>({group,title,route,note,type})),
+  topics: source.topics.map(path=>({group:path[0], title:path.at(-1), route:join(path),
+    type:path.length === 1 ? '模块' : path.at(-1) === '全部' ? '全部' : parents.has(join(path)) ? '分支' : '末级'}))
+};
+const unique = list => [...new Set(list)];
+const groups = key => unique(rows[key].map(item=>item.group));
+const normal = text => text.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+const aliases = new Map(Object.entries(source.aliases || {}).map(([key,value])=>[normal(key),normal(value)]));
+for(const row of [...rows.pages,...rows.topics]) {
+  row.search = [row.group,row.title,row.route,row.note,row.type].map(value=>normal(value||'')).join(' ');
+}
+$('scope').textContent = `${rows.pages.length} 项功能 · ${rows.topics.length} 条行测路径`;
+$('date').textContent = source.date || '本地索引';
+let mode = 'pages', group = '', filter = '';
+function element(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function badge(text) {
+  const el = element('span',text,'tag');
+  el.dataset.tag = text;
+  return el;
+}
+function selectMode(key) {
+  mode = key;
+  filter = group = '';
+  const section = sections[mode];
+  for(const name of Object.keys(sections)) $(name).setAttribute('aria-pressed',name===mode);
+  $('filter').replaceChildren(new Option('全部'+section.filter,''));
+  $('legend').replaceChildren();
+  for (const [tag,desc] of Object.entries(section.labels)) {
+    $('filter').add(new Option(tag,tag));
+    const item = element('span');
+    item.append(badge(tag),desc);
+    $('legend').append(item);
+  }
+  $('groupLabel').textContent = mode==='pages' ? '题库区域' : '公考笔试 · 行测';
+  $('groups').replaceChildren();
+  $('groupSelect').replaceChildren();
+  for(const name of ['',...groups(mode)]) {
+    const label = name || '全部'+section.group;
+    const btn = element('button',label);
+    btn.dataset.group = name;
+    btn.append(element('span'));
+    btn.onclick = ()=>chooseGroup(name);
+    $('groups').append(btn);
+    $('groupSelect').add(new Option(label,name));
+  }
+}
+function chooseGroup(name) {
+  group = name;
+  render();
+  window.scrollTo(0,0);
+}
+function showPhrase(row) {
+  $('phrase').textContent = mode==='topics'
+    ? `用内置浏览器在粉笔公考笔试的行测目录中找到「${row.route}」，核对上级分类，告诉我这里有哪些选项。不要开始练习，也不要操作桌面鼠标。`
+    : `用内置浏览器帮我查一下粉笔题库「${row.group}」里的「${row.title}」入口。告诉我实际路径和注意事项，只查看，不开启练习、不提交、不改动账号，也不要操作桌面鼠标。`;
+  $('status').textContent = '复制后可粘贴到对话中。';
+  $('dialog').showModal();
+}
+function article(row) {
+  const card = element('article',null,mode==='topics'?'topic':'');
+  const line = element('div',null,'flex split');
+  const heading = element('h3');
+  heading.append(badge(row.type),row.title);
+  const ask = element('button','问法','action');
+  ask.setAttribute('aria-label','查看问法 '+row.route);
+  ask.onclick = ()=>showPhrase(row);
+  line.append(heading,ask);
+  card.append(line,element('p',row.route,'route'));
+  if(row.note) card.append(element('p',row.note,'note'));
+  return card;
+}
+function render(autoSwitch=false) {
+  const terms = $('query').value.normalize('NFKC').toLowerCase().split(/[\s>›→]+/).filter(Boolean);
+  const match = row => terms.every(word=>row.search.includes(word) ||
+    (aliases.has(word) && row.search.includes(aliases.get(word))));
+  const matches = {pages:rows.pages.filter(match),topics:rows.topics.filter(match)};
+  $('nPages').textContent = matches.pages.length;
+  $('nTopics').textContent = matches.topics.length;
+  if(autoSwitch && terms.length && !group && !filter && !matches[mode].length) {
+    const other = mode==='pages'?'topics':'pages';
+    if(matches[other].length) selectMode(other);
+  }
+  const options = matches[mode].filter(row=>!filter || row.type===filter);
+  const selected = options.filter(row=>!group || row.group===group);
+  $('groupSelect').value = group;
+  for(const btn of $('groups').children) {
+    const name = btn.dataset.group;
+    btn.setAttribute('aria-pressed',name===group);
+    btn.lastChild.textContent = options.filter(row=>!name||row.group===name).length;
+  }
+  const summary = mode==='pages'?`${selected.length} 项功能`:`${selected.length} 条路径`;
+  $('heading').replaceChildren(group || sections[mode].name,element('span',summary));
+  const content = document.createDocumentFragment();
+  for(const name of groups(mode)) {
+    const items = selected.filter(row=>row.group===name);
+    if(!items.length) continue;
+    if(!group) content.append(element('div',name,'section'));
+    for(const row of items) content.append(article(row));
+  }
+  $('list').replaceChildren(content);
+  $('list').hidden = !selected.length;
+  $('empty').hidden = !!selected.length;
+}
+function reset() {
+  $('query').value = '';
+  selectMode(mode);
+  render();
+  window.scrollTo(0,0);
+  $('query').focus();
+}
+for(const key of Object.keys(sections)) $(key).onclick = ()=>{selectMode(key);render();window.scrollTo(0,0)};
+$('filter').onchange = e=>{filter=e.target.value;render()};
+$('groupSelect').onchange = e=>chooseGroup(e.target.value);
+$('query').oninput = ()=>render(true);
+$('reset').onclick = $('empty').querySelector('button').onclick = reset;
+$('close').onclick = ()=>$('dialog').close();
+$('copy').onclick = async()=>{
+  try {
+    await navigator.clipboard.writeText($('phrase').textContent);
+    $('status').textContent = '已复制。';
+  } catch {
+    window.getSelection().selectAllChildren($('phrase'));
+    $('status').textContent = '请手动复制上面的文字。';
+  }
+};
+selectMode(mode);
+render();
+</script>
+</html>

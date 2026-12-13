@@ -1,4 +1,4 @@
 interface:
-  display_name: "粉笔题库通用自动化与解题 (v3.0)"
-  short_description: "跨平台统一粉笔 Skill（兼容 ChatGPT/Codex/Claude 与 Antigravity）：取题、六模块解题、安全填答、审计交卷"
-  default_prompt: "请使用 $fenbi-practice 查看当前粉笔练习页或题库目录（依据适配规范操作，不私自接管桌面），按模块逐题核对答案，并在确认要求后再分批填答、审计与交卷。"
+  display_name: "粉笔题库通用导航与自动化 (v3.0)"
+  short_description: "跨平台统一粉笔 Skill（ChatGPT/Codex/Claude & Antigravity）：全站导航、题型检索、取题解题、审计交卷与报告复盘"
+  default_prompt: "请使用 $fenbi-practice 连接当前粉笔页面或目录（遵循平台适配规范，不擅自接管桌面），协助导航、检索题型、核对解题、审计填答或提取成绩报告。"
