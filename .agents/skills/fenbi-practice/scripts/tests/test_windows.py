@@ -3,7 +3,7 @@
 import io
 import sys
 import unittest
-from contextlib import redirect_stdout
+from contextlib import redirect_stderr, redirect_stdout
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
@@ -21,6 +21,21 @@ TEXT = FIRST + '\n' + SECOND
 
 
 class PageTests(unittest.TestCase):
+    def test_desktop_actions_require_explicit_opt_in_before_connecting(self):
+        for args in (['select', '判断推理'], ['fill', 'paper', 'plan', '--start', '1'],
+                     ['audit', 'paper', 'plan', '--out', 'observed.json']):
+            with self.subTest(action=args[0]), redirect_stderr(io.StringIO()):
+                with patch.object(win, 'Browser') as browser, patch.object(sys, 'argv', ['test', *args]):
+                    with self.assertRaises(SystemExit) as error:
+                        win.main()
+                    self.assertEqual(error.exception.code, 2)
+                    browser.assert_not_called()
+                with self.assertRaises(SystemExit):
+                    win.parse_args([*args, '--allow'])
+                self.assertTrue(win.parse_args([*args, '--allow-desktop']).allow_desktop)
+        self.assertEqual(win.parse_args(['inspect']).action, 'inspect')
+        self.assertEqual(win.parse_args(['extract', '--out', 'paper.json']).action, 'extract')
+
     def test_known_pages_only(self):
         self.assertEqual(win.page_type(GUIDE), 'guide')
         self.assertEqual(win.page_type(EXERCISE + '/?from=practice#1'), 'exercise')

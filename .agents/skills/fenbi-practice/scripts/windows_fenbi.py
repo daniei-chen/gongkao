@@ -223,14 +223,19 @@ def operate(browser, args):
     return audit(paper, plan, sheet)
 
 
-def main():
+def parse_args(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action', required=True)
     sub.add_parser('inspect', help='查看题库可见标签或练习标题和题数')
-    sub.add_parser('select', help='点击唯一可见的题型标签').add_argument('topic', choices=TOPICS)
+    desktop = argparse.ArgumentParser(add_help=False)
+    desktop.add_argument('--allow-desktop', action='store_true', required=True,
+                         help='仅在用户明确允许桌面点击或滚动时使用')
+    sub.add_parser('select', parents=[desktop], allow_abbrev=False,
+                   help='点击唯一可见的题型标签').add_argument('topic', choices=TOPICS)
     sub.add_parser('extract', help='保存当前练习').add_argument('--out', type=Path, required=True)
     for name in ('fill', 'audit'):
-        mode = sub.add_parser(name, help='填写一批' if name == 'fill' else '独立回读全卷')
+        mode = sub.add_parser(name, parents=[desktop], allow_abbrev=False,
+                              help='填写一批' if name == 'fill' else '独立回读全卷')
         mode.add_argument('paper')
         mode.add_argument('plan')
         mode.add_argument('--offset', type=int, choices=range(8, 33), default=16, metavar='PX')
@@ -239,7 +244,11 @@ def main():
             mode.add_argument('--size', type=int, choices=range(1, 6), default=1)
         else:
             mode.add_argument('--out', type=Path, required=True)
-    args = parser.parse_args()
+    return parser.parse_args(argv)
+
+
+def main():
+    args = parse_args()
     if sys.platform != 'win32':
         parser.error('该适配器仅支持 Windows，其余脚本可离线使用')
     global uia, psutil, ImageGrab

@@ -1,6 +1,8 @@
 # 从粉笔题库到练习成绩页
 
-本包使用宿主提供的浏览器操作能力或 Windows 辅助功能。脚本中没有账号、个人练习链接、登录配置或交卷命令。题目由模型结合文字和原图解答，Python 负责整理、映射、回读与核验。
+默认使用宿主的内置浏览器接口。按宿主文档连接当前会话，列出标签页并复用目标页。在标签页内读取页面文本、答题卡和题图，使用页面元素定位操作。若接口不可用，保留页面原状，说明影响并继续核对现有材料。不要自动改用桌面操作。
+
+核对[练习历史](https://www.fenbi.com/spa/tiku/report/profile/xingce/xingce/history)时，先定位有得分的目标行，再从同一行打开报告。核实报告标题和分数一致，逐项记录答对、答错、未答和用时，检查三项题数之和。按答题卡错题标记和题目解析里的“你的答案”“正确答案”复核错题。保留各场次的证据，发布时去掉个人链接和账号信息。
 
 ## 选页面与切题型
 
@@ -11,7 +13,7 @@
 
 ## Windows 内置浏览器适配器
 
-下列命令从 `fenbi-practice` 目录执行，需要 Python 3.10 或更高版本。可在练习工作目录中使用脚本的绝对路径运行，将本地练习文件留在仓库外。安装可选依赖后，保持 Codex 或 ChatGPT 内置浏览器在前台。可由宿主运行命令，操作期间不要移动鼠标、改变缩放或切换页面。
+此模式需用户明确同意使用桌面。`select` 和 `fill` 会操作系统鼠标，`audit` 可能滚动前台页面，这三条命令必须显式传入 `--allow-desktop`。用户限定直连或要求不动鼠标时，跳过 Windows 适配器。以下命令从 `fenbi-practice` 目录执行，使用 Python 3.10 或更高版本。安装可选依赖后需保持内置浏览器在前台。
 
 ```powershell
 python -m pip install -r scripts/requirements-windows.txt
@@ -21,9 +23,9 @@ python -X utf8 scripts/windows_fenbi.py inspect
 `inspect` 在目录列出已识别的可见标签，在练习页报告标题、总数和已答数。确认需要切换时，逐次运行相应命令。以下为两级切换示例，具体以每次检查的可见标签为准。
 
 ```powershell
-python -X utf8 scripts/windows_fenbi.py select 判断推理
+python -X utf8 scripts/windows_fenbi.py select 判断推理 --allow-desktop
 python -X utf8 scripts/windows_fenbi.py inspect
-python -X utf8 scripts/windows_fenbi.py select 图形推理
+python -X utf8 scripts/windows_fenbi.py select 图形推理 --allow-desktop
 ```
 
 只会点击限定列表中唯一可见的同名标签。页面用其他名称、控件不显示为文本或存在多个入口时，按实际界面和上级分组选择。打开目标练习后取题。
@@ -71,14 +73,14 @@ python -X utf8 scripts/plans.py paper.json --answers-file answers.json --reuse o
 首次用 Windows 适配器填写时，先确认浅色主题中选中项为蓝色实心圆。按当前选项左缘到圆心的横向像素设置 `--offset`，默认 16，允许 8–32。先填一题并目视检查，核实位置、已选字母和总数后再按批继续。
 
 ```powershell
-python -X utf8 scripts/windows_fenbi.py fill paper.json plan.json --start 1 --size 1
-python -X utf8 scripts/windows_fenbi.py fill paper.json plan.json --start 2 --size 5
+python -X utf8 scripts/windows_fenbi.py fill paper.json plan.json --start 1 --size 1 --allow-desktop
+python -X utf8 scripts/windows_fenbi.py fill paper.json plan.json --start 2 --size 5 --allow-desktop
 ```
 
 第二条示例填写第 2–6 题。以后按未完成题号继续，每次 1–5 题。点击前重新核对卷面、选项顺序和命中控件。相同选项跳过，出现其他选中项、遮挡、失焦、计数异常或回读不确定会停止。遇到超时先查当前题再恢复。颜色阈值依赖主题、缩放和网页样式，首次使用、样式改变或误识别时由宿主直接查看选中状态。
 
 ```powershell
-python -X utf8 scripts/windows_fenbi.py audit paper.json plan.json --out observed.json
+python -X utf8 scripts/windows_fenbi.py audit paper.json plan.json --out observed.json --allow-desktop
 python -X utf8 scripts/audit_clicks.py paper.json plan.json observed.json
 ```
 
