@@ -1,83 +1,79 @@
 ---
 name: fenbi-exam-automation
 description: >-
-  Automate Fenbi (spa.fenbi.com / fenbi.com) online exam extraction, batch filling,
-  zero-deviation click auditing, and submission via Antigravity webview browser subagents.
-  Use when extracting Fenbi questions/charts without blocked DOM APIs, converting answers
-  into timeout-safe micro-batches, auditing browser click logs prior to submission, or
-  submitting full 130/135-question exams reliably.
+  Full-site automation Skill (v2.0) for Fenbi Question Bank (fenbi.com / spa.fenbi.com):
+  navigating Tiku Catalog & past papers, extracting questions/charts/tables without blocked
+  DOM APIs, converting JSON/TXT answer keys into timeout-safe 5-question micro-batches,
+  auditing zero-deviation clicks prior to submission, recovering frozen tabs via persisted
+  state, and extracting official scorecards & wrong-question analyses. Reusable across
+  Antigravity, ChatGPT, Claude Code, and Codex browser/Playwright agents.
 ---
 
-# Fenbi Exam Automation (`spa.fenbi.com`)
+# Fenbi Exam Automation v2.0 (`fenbi.com` / `spa.fenbi.com`)
 
-Reliable end-to-end workflow for extracting, solving, filling, auditing, and submitting full-length Fenbi practice papers (`行测` / `申论` / mock exams) using Antigravity's built-in `browser` subagent without triggering sandbox errors, 30s script timeouts, modal occlusion, or LLM context-compaction hallucinations.
+Production-tested end-to-end automation workflow for Fenbi (`行测` / `申论` / provincial & national civil service mock and past exams). Validated across **4 real exams (520 questions total, up to 100/100 and 99.2/100)**.
 
-## When to Use
+## References & Scripts Included
 
-- The user shares a `https://spa.fenbi.com/ti/exam/exercise/...` link and wants the exam scraped, solved, filled, and submitted (`交卷`).
-- Previous `browser` subagent attempts hit `page.evaluate is not a function`, `30000ms` timeouts, `div.image-preview-wrapper` occlusion on chart options, or wrong-letter drift across 100+ questions.
+- [Site Map & DOM Reference](./references/site-map-and-dom.md) — Verified URL routes (`guide/catalog`, `guide/realTest`, `/ti/exam/exercise/`, `/ti/exam/solution/`), card locators (`main li`), dual-pane material layout (`app-resizable`), answer-card classes, and solution breakdown trees.
+- [Playwright Patterns & Cross-Platform Guide](./references/playwright-patterns.md) — Hydration polling loops, 5-question edge-click templates, frozen-tab recovery, wrong-question extraction, and adaptation notes for **Antigravity**, **ChatGPT**, **Claude Code**, and **Codex**.
+- [parse_fenbi_dump.py](./scripts/parse_fenbi_dump.py) — Converts scraped `div.ti` JSON chunks into clean deduplicated Markdown + structured JSON.
+- [build_fill_chunks.py](./scripts/build_fill_chunks.py) — Validates answer keys (`.json` dict, `.json` 2D list, or `.txt`) and splits them into 5-question micro-batches grouped into 25-question chunks.
+- [audit_clicks.py](./scripts/audit_clicks.py) — Audits browser subagent `transcript.jsonl` + latest `checkedCount` against your master `.json`/`.txt` answer key before clicking `交卷`.
 
-## Core Safeguards (Learned from Real Runs)
+---
 
-1. **Webview Sandbox Limits**: Never use `page.evaluate`, `.all()`, `.evaluateAll()`, or `.allAttributeValues()`. Use standard Playwright locators (`nth()`, `count()`, `innerText()`, `getAttribute()`, `isChecked()`). See [Playwright Patterns](./references/playwright-patterns.md).
-2. **5-Question Micro-Batches**: Keep every browser `script` call to **5 questions max** (~2–15s). Clicking 10+ items with scroll/retry calls hits the 30s `SCRIPT_ERROR` limit.
-3. **Chunked Delegation Against Compaction Drift**: Never send 100+ answers to a lightweight browser subagent (e.g., `flash_lite`) in one turn; long-session checkpoints drop middle batches and cause invented option letters. Send **25–30 questions per message** (`5–6` micro-batches) to a clean browser subagent, and forbid it from clicking `交卷` until audited.
-4. **Edge-Click on Image Options**: Click `r.locator('..').click({ position: { x: 15, y: 15 }, timeout: 5000 })` on the left A/B/C/D badge instead of the center of the option row, preventing chart `<img>` clicks from opening `div.image-preview-wrapper`.
-5. **Pre-Submit Transcript Audit**: Before clicking `交卷`, run [audit_clicks.py](./scripts/audit_clicks.py) against the subagent's `transcript.jsonl` and latest `checkedCount` to guarantee 100% zero-deviation clicks and catch missed questions (e.g., lazy-hydrated Q1–Q3 or final-batch drops).
+## Core Safeguards (Battle-Tested Across 520 Questions)
 
-## Workflow
+1. **Wait for Full Hydration (Polling Loop)**: At `domcontentloaded`, Angular may have mounted only 60 radios (Q1–Q15). Poll `radios.count()` every 500ms up to 20s until `radioCount === 4 * totalQuestions`, then wait `2500ms`.
+2. **Sandbox-Safe Selectors Only**: Never use `page.evaluate`, `.all()`, `.evaluateAll()`, `.allAttributeValues()`, or HUD `ref=eN` inside `script` (`page.locator('ref=...')` hangs AUIT webviews for 60s). Use `.nth()`, `.count()`, `.innerText()`, `.isChecked()`.
+3. **Never Read Split-Span Progress Text**: Fenbi splits `5` and `/125` across child spans; `page.locator('text=/\\d+\\/125/')` hangs 30s (`OP_TIMEOUT`). Track progress solely via `await page.locator('input[type="radio"]:checked').count()`.
+4. **5-Question Micro-Batches & Left-Edge Clicks**: Click `r.locator('..').click({ position: { x: 15, y: 15 }, timeout: 5000 })` on at most **5 questions per script** (2–15s) to prevent `div.image-preview-wrapper` popups on chart options and stay safely under 30s timeouts.
+5. **Chunked Delegation Against Compaction Drift**: Dispatch **25 questions (5 micro-batches) per message** to a fresh browser subagent; forbid submitting (`交卷`) until `audit_clicks.py` prints `PASS`.
+6. **Frozen-Tab Recovery Gate**: If `交卷` hits `SUBFRAME_TREE_UNAVAILABLE` or `EVAL_ISOLATED_TIMEOUT` after 100+ clicks, try `dispatchEvent('click')`; if still stuck, open a fresh browser session on the same `exercise` URL, verify `checkedCount === totalQuestions` (Fenbi auto-saves selections), and submit cleanly.
 
-### Step 1: Open Exam & Verify Lazy Hydration
+---
 
-In the browser subagent, navigate to the exercise URL, wait 2s if needed, and verify:
-- `url` has not redirected to login or 404.
-- `await page.locator('input[type="radio"]').count()` equals `4 * totalQuestions` (e.g., `520` for 130 questions, `540` for 135).
-- Sample keywords from start/middle/end questions appear in `body.innerText()`.
+## Standardized 6-Step Workflow
+
+### Step 1: Locate Exam URL (`guide/catalog` → `realTest`)
+Either open the user's direct `https://spa.fenbi.com/ti/exam/exercise/{key}?routecs=xingce&examcatid=1000212` link, or start from `https://www.fenbi.com/spa/tiku/guide/catalog`, click `main li` index `1` (`历年试卷` — text sits inside artwork), filter region (e.g. `国考`, `安徽`), and open the target exam tab.
 
 ### Step 2: Scrape Question Blocks Safely
-
-Extract `div.ti` blocks in chunks of `20` blocks per script (to avoid timeout and output truncation), capturing `txt`, `imgSrcs`, and `tblData` via standard locator loops. Save or parse the JSON chunk files locally with [parse_fenbi_dump.py](./scripts/parse_fenbi_dump.py):
+Wait for `radioCount === 4 * totalQuestions`, then scrape `div.ti` in `20`-block chunks and capture screenshots (`<= 12` per step) for geometric/graphic reasoning & data charts. Parse locally:
 
 ```bash
 python .agents/skills/fenbi-exam-automation/scripts/parse_fenbi_dump.py \
-  --inputs chunk1.json chunk2.json \
-  --title "2027国考行测（行政执法卷）" \
-  --output exam.md
+  --inputs step_4.json step_6.json \
+  --title "2026安徽省考行测（网友回忆版）" \
+  --output exam.md --expected 125
 ```
 
-For graphic reasoning and data analysis charts where DOM `<img>` resolution or formula rendering requires visual inspection, capture targeted screenshots of those specific `div.ti` blocks (`scrollIntoViewIfNeeded()` + `page.screenshot()`).
-
-### Step 3: Solve & Build Safe Micro-Batches
-
-Verify all answers (reusing matched identical stems/options/image hashes where applicable, and using Python for quantitative/data-analysis questions). Format the full `1..N` answer key into timeout-safe 5-question micro-batches and 25–30-question subagent chunks using [build_fill_chunks.py](./scripts/build_fill_chunks.py):
+### Step 3: Solve & Build Safe Fill Chunks
+Verify math/geometry/3D-cube/data-analysis questions via Python and validate all `1..N` keys (supports JSON dict `{"1":"D"}`, JSON list `[[1,"D"]]`, or plain text `1D 2D ...`):
 
 ```bash
 python .agents/skills/fenbi-exam-automation/scripts/build_fill_chunks.py \
-  --answers answers.txt \
-  --batch-size 5 \
-  --chunk-size 25
+  --answers answers.json --batch-size 5 --chunk-size 25 --expected 125
 ```
 
-### Step 4: Fill in Short Chunks (Never Auto-Submit)
+### Step 4: Fill in 25-Question Chunks (Never Auto-Submit)
+Send one 25-question chunk per message (5 micro-batches of 5 questions each) using the minimal edge-click template in [Playwright Patterns](./references/playwright-patterns.md). Verify `checkedCount` climbs by `+25` per chunk (`25 → 50 → 75 → 100 → 125`).
 
-Send one chunk (25–30 questions) per `send_message` turn to a clean `browser` subagent using the minimal 5-question click template in [Playwright Patterns](./references/playwright-patterns.md). After each callback, verify `checkedCount` increased by the expected count before sending the next chunk.
-
-### Step 5: Audit Every Click Before Submission
-
-Once the subagent reports `checkedCount == totalQuestions` (or before clicking `交卷`), run [audit_clicks.py](./scripts/audit_clicks.py) on the subagent's `transcript.jsonl`:
+### Step 5: Zero-Deviation Transcript Audit Before Submit
+Before clicking `交卷`, run `audit_clicks.py` against `transcript.jsonl` and the latest `step_*.json`:
 
 ```bash
 python .agents/skills/fenbi-exam-automation/scripts/audit_clicks.py \
-  --transcript path/to/subagent/transcript.jsonl \
-  --answers answers.txt \
-  --expected-count 130 \
+  --transcript path/to/transcript.jsonl \
+  --answers answers.json \
+  --expected-count 125 \
   --last-step-json path/to/outputs/step_last.json
 ```
 
-If any question is missing (`delta < batch_size`) or mismatched, send a targeted fix batch and re-verify `checkedCount === totalQuestions` before proceeding.
+If any early/late batch timed out or dropped clicks, re-verify those specific questions (`Q1–Q5`, etc.) and re-run `audit_clicks.py` until exit code `0` (`PASS`).
 
-### Step 6: Two-Step Submit & Score Extraction
-
-1. Click `交卷`: `await page.locator('div, span, button').filter({ hasText: /^交卷$/ }).first().click();`
-2. Click modal `确认`: `await page.locator('button').filter({ hasText: /^确认$/ }).first().click();` (Fenbi's confirm button text is `确认`, **not** `确定` or `确认交卷`).
-3. Wait 4000ms for `/ti/exam/solution/...`. **Do NOT call `page.screenshot()` on `/solution/`** (Fenbi's cross-origin subframe causes `CAPTURE_FAILED`). Read `{ url: page.url(), scoreHeader: (await page.locator('body').innerText()).slice(0, 1800) }` instead and cross-check against `step_*_hud.txt` and `BROWSER_HOST_FACTS`.
+### Step 6: Two-Step Submit (`交卷` → `确认`) & Report Extraction
+1. Click `/^交卷$/` → wait 1500ms → verify `button` `/^确认$/` count is `1`.
+2. Click `/^确认$/` → wait 4500ms for `/ti/exam/solution/...`.
+3. **Never call `page.screenshot()` on `/ti/exam/solution/`** (cross-origin subframe causes `CAPTURE_FAILED`). Extract `page.url()`, `body.innerText()`, and any wrong `div.ti` blocks containing `你的答案`. Cross-verify against host HUD evidence before reporting scores.

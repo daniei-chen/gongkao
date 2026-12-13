@@ -14,7 +14,14 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def parse_answers(text: str) -> dict[int, str]:
-    """Parse pairs like `1C 2B 3C` into {qnum: letter}."""
+    """Parse answer keys from JSON dict (`{\"1\": \"D\"}`), JSON 2D list, or text (`1C 2B`)."""
+    stripped = text.strip()
+    if stripped.startswith("{"):
+        data = json.loads(stripped)
+        return {int(k): str(v).strip().upper() for k, v in data.items()}
+    if stripped.startswith("["):
+        data = json.loads(stripped)
+        return {int(q): str(a).strip().upper() for q, a in data}
     pairs = re.findall(r"(?<!\d)(\d{1,3})\s*[:.\-]?\s*([ABCDabcd])(?!\w)", text)
     return {int(q): a.upper() for q, a in pairs}
 
@@ -22,7 +29,7 @@ def parse_answers(text: str) -> dict[int, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Audit subagent click scripts before Fenbi submission.")
     parser.add_argument("--transcript", required=True, help="Path to subagent transcript.jsonl.")
-    parser.add_argument("--answers", required=True, help="Path to answer key file or inline answer string.")
+    parser.add_argument("--answers", required=True, help="Path to answer key file (.json/.txt) or inline answer string.")
     parser.add_argument("--expected-count", type=int, default=0, help="Expected total questions (default: max in key).")
     parser.add_argument("--last-step-json", help="Optional latest step_*.json to verify live checkedCount.")
     args = parser.parse_args()

@@ -14,18 +14,21 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def parse_answers(text: str) -> dict[int, str]:
-    """Parse pairs like `1C 2B 3C` or JSON `[[1, 'C'], ...]` into {qnum: letter}."""
+    """Parse answer keys from JSON dict (`{\"1\": \"D\"}`), JSON 2D list, or text (`1C 2B`)."""
     stripped = text.strip()
+    if stripped.startswith("{"):
+        data = json.loads(stripped)
+        return {int(k): str(v).strip().upper() for k, v in data.items()}
     if stripped.startswith("["):
         data = json.loads(stripped)
-        return {int(q): str(a).upper() for q, a in data}
+        return {int(q): str(a).strip().upper() for q, a in data}
     pairs = re.findall(r"(?<!\d)(\d{1,3})\s*[:.\-]?\s*([ABCDabcd])(?!\w)", text)
     return {int(q): a.upper() for q, a in pairs}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build 5-question Fenbi fill batches and chunks.")
-    parser.add_argument("--answers", required=True, help="Path to answer key file or inline answer string.")
+    parser.add_argument("--answers", required=True, help="Path to answer key file (.json/.txt) or inline answer string.")
     parser.add_argument("--batch-size", type=int, default=5, help="Questions per browser script step (default: 5).")
     parser.add_argument("--chunk-size", type=int, default=25, help="Questions per subagent message (default: 25).")
     parser.add_argument("--expected", type=int, default=0, help="Expected total question count.")
