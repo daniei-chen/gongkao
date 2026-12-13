@@ -10,7 +10,7 @@
 [![Platforms](https://img.shields.io/badge/Platforms-Antigravity%20%7C%20ChatGPT%20%7C%20Codex%20%7C%20Claude%20%7C%20DeepSeek-10B981?style=flat-square)](#skill-architecture)
 [![Antigravity 七场均分 97.17](https://img.shields.io/badge/Antigravity-7%20场%20·%20均分%2097.17-4F46E5?style=flat-square)](#benchmark-results)
 [![ChatGPT 十场均分 96.41](https://img.shields.io/badge/ChatGPT-10%20场%20·%20均分%2096.41-0EA5E9?style=flat-square)](#results-all)
-[![DeepSeek 国考三场均分 91.07](https://img.shields.io/badge/DeepSeek-国考%203%20场%20·%20均分%2091.07-0F172A?style=flat-square)](#deepseek-results)
+[![DeepSeek 四场均分 89.03](https://img.shields.io/badge/DeepSeek-4%20场%20·%20均分%2089.03-0F172A?style=flat-square)](#deepseek-results)
 [![Python Stdlib](https://img.shields.io/badge/CLI-Python%203.10%2B%20Stdlib-334155?style=flat-square)](#quick-start)
 
 **[下载通用 Skill 包（ZIP）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-practice.zip)** · **[下载离线题库导航（HTML）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-map.html)** · [在线查 83 项页面功能](./.agents/skills/fenbi-practice/references/page-map.md) · [查国考 7 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题)
@@ -62,11 +62,11 @@
 | **2027 国考《行测》副省级** | 135 | **92.8 / 100**<br><sub>126 对 / 9 错 · 击败 99.7%</sub> | **96.0 / 100**<br><sub>130 对 / 5 错 · 用时 37 分 33 秒</sub> | **91.5 / 100**<br><sub>124 对 / 11 错 · 26 秒 · 击败 99.6%</sub> | 54.6 | [Antigravity 解析](./exams/2027-guokao-xingce/01-副省级/参考答案及解析.md) ｜ [Codex 错题报告](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题) |
 | **2027 国考《行测》地市级** | 130 | **96.0 / 100**<br><sub>125 对 / 5 错 · 击败 99.8%</sub> | **99.2 / 100**<br><sub>129 对 / 1 错（仅 Q44） · 33 分 21 秒</sub> | **89.7 / 100**<br><sub>117 对 / 13 错 · 28 秒 · 击败 99.4%</sub> | 56.2 | [Antigravity 核验](./exams/2027-guokao-xingce/02-地市级/参考答案及核验记录.md) ｜ [Codex 草稿与用时](./records/chatgpt-answer-drafts.md#2027-国考地市级) |
 | **2027 国考《行测》行政执法卷** | 130 | **100.0 / 100**<br><sub>**130 全对 / 0 错 · 击败 100%**</sub> | **99.2 / 100**<br><sub>129 对 / 1 错（Q102） · 22 分 9 秒</sub> | **92.0 / 100**<br><sub>120 对 / 10 错 · 44 秒 · 击败 99.7%</sub> | 57.8 | [Antigravity 解析](./exams/2027-guokao-xingce/03-行政执法卷/参考答案及解析.md) ｜ [Codex 草稿与错因](./records/chatgpt-answer-drafts.md#2027-国考行政执法卷) |
-| **2027 浙江省考《行测》A 类** | 120 | **92.2 / 100**<br><sub>111 对 / 9 错 · 击败 99.9%</sub> | **93.0 / 100**<br><sub>112 对 / 8 错 · 用时 10 分 1 秒</sub> | — 待测 | 59.7 | [Antigravity 解析](./exams/2027-zhejiang-xingce/01-A类/参考答案及解析.md) ｜ [Codex A 卷答题卡](./records/chatgpt-zhejiang-2027.md#a-类逐题核对) |
+| **2027 浙江省考《行测》A 类** | 120 | **92.2 / 100**<br><sub>111 对 / 9 错 · 击败 99.9%</sub> | **93.0 / 100**<br><sub>112 对 / 8 错 · 用时 10 分 1 秒</sub> | **82.9 / 100**<br><sub>100 对 / 20 错 · 46 秒 · 击败 99.4%</sub> | 59.7 | [Antigravity 解析](./exams/2027-zhejiang-xingce/01-A类/参考答案及解析.md) ｜ [Codex A 卷答题卡](./records/chatgpt-zhejiang-2027.md#a-类逐题核对) |
 | **2027 浙江省考《行测》B 类** | 115 | **100.0 / 100**<br><sub>**115 全对 / 0 错 · 击败 100%**</sub> | **94.6 / 100**<br><sub>109 对 / 6 错 · 用时 5 分 40 秒</sub> | — 待测 | 58.8 | [Antigravity 解析](./exams/2027-zhejiang-xingce/02-B类/参考答案及解析.md) ｜ [Codex B 卷答题卡](./records/chatgpt-zhejiang-2027.md#b-类逐题核对) |
 | **2027 浙江省考《行测》C 类** | 110 | **100.0 / 100**<br><sub>**110 全对 / 0 错 · 击败 100%**</sub> | **94.6 / 100**<br><sub>104 对 / 6 错 · 用时 1 分 57 秒</sub> | — 待测 | 60.2 | [Antigravity 解析](./exams/2027-zhejiang-xingce/03-C类/参考答案及解析.md) ｜ [Codex C 卷答题卡](./records/chatgpt-zhejiang-2027.md#c-类逐题核对) |
 | **2026 安徽省考《行测》** | 125 | **99.2 / 100**<br><sub>124 对 / 1 错 · 击败 99.9%</sub> | **98.4 / 100**<br><sub>123 对 / 2 错 · 判断 33/35 · 25 分 9 秒</sub> | — 待测 | 62.6 | [安徽省考解析](./exams/2026-anhui-xingce/参考答案及解析.md) ｜ [125题精解索引](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
-| **七卷等权平均 / 总览** | **865** | **均分 97.17**<br><sub>七卷合计 841 / 865（97.23%）</sub> | **均分 96.43**<br><sub>七卷合计 836 / 865（96.65%）</sub> | **均分 91.07**<br><sub>仅国考三卷 · 合计 361 / 395（91.4%）· 图形推理 8 / 30</sub> | **58.56** | [Gemini 浙江三卷](./records/2027-zhejiang-xingce-records.md) ｜ [Gemini 国考三卷](./records/2027-guokao-xingce-records.md) ｜ [安徽 99.2](./records/2026-anhui-xingce-record.md) |
+| **七卷等权平均 / 总览** | **865** | **均分 97.17**<br><sub>七卷合计 841 / 865（97.23%）</sub> | **均分 96.43**<br><sub>七卷合计 836 / 865（96.65%）</sub> | **均分 89.03**<br><sub>已测四卷 · 合计 461 / 515（89.5%）· 图形推理 11 / 40</sub> | **58.56** | [Gemini 浙江三卷](./records/2027-zhejiang-xingce-records.md) ｜ [Gemini 国考三卷](./records/2027-guokao-xingce-records.md) ｜ [安徽 99.2](./records/2026-anhui-xingce-record.md) |
 
 > **浙江三卷作答口径说明**：Antigravity 的 2027 浙江 A 类（`92.2`）为首轮独立盲做并直接交卷；因 B 类（115 题）与 C 类（110 题）全部题目均为 A 类的真子集，B、C 两场（双 `100.0`）通过 `plans.py --reuse` 与图文指纹校验复用了 A 类交卷后经官方解析校准的标准答案（详情见 [2027 浙江省考三卷记录](./records/2027-zhejiang-xingce-records.md)）。
 
@@ -95,22 +95,24 @@
 ---
 
 <a id="deepseek-results"></a>
-### DeepSeek Harness（DSH）国考三卷实测
+### DeepSeek Harness（DSH）四卷实测
 
-执行主体为 **DeepSeek Harness**，浏览器侧走 `browser-skill`（bsk）直连粉笔题库：先在本地离线盲做并逐题写下思路，再核对题序与选项顺序、批量填答、回读审计，最后交卷读官方报告。三卷均通过交卷前审计（回读 `checkedCount` 与答案表 `diff = []`）。
+执行主体为 **DeepSeek Harness**，浏览器侧走 `browser-skill`（bsk）直连粉笔题库：先在本地离线盲做并逐题写下思路，再核对题序与选项顺序、批量填答、回读审计，最后交卷读官方报告。四卷均通过交卷前审计（回读 `checkedCount` 与答案表 `diff = []`）。
 
 | 试卷 | 得分 | 答对 / 题量 | 用时 | 排名 | 政治 | 常识 | 数量 | 言语 | 判断（图形） | 资料 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 2027 国考副省级 | **91.5** | 124 / 135 | 26 秒 | 99.6% | 20/20 | 15/15 | 14/15 | 27/30 | 29/35（**4/10**） | 19/20 |
 | 2027 国考地市级 | **89.7** | 117 / 130 | 28 秒 | 99.4% | 20/20 | 15/15 | 9/10 | 28/30 | 26/35（**1/10**） | 19/20 |
 | 2027 国考行政执法卷 | **92.0** | 120 / 130 | 44 秒 | 99.7% | 20/20 | 15/15 | 10/10 | 29/30 | 27/35（**3/10**） | 19/20 |
-| **三卷合计** | **91.07** | **361 / 395** | | | 60/60 | 45/45 | 33/35 | 84/90 | 82/105（**8/30**） | 57/60 |
+| 2027 浙江 A 类 | **82.9** | 100 / 120 | 46 秒 | 99.4% | **7/10** | 10/10 | **20/20** | **20/25** | 29/40（**3/10**） | 14/15 |
+| **四卷合计** | **89.03** | **461 / 515** | | | 67/70 | 55/55 | 53/55 | 104/115 | 111/145（**11/40**） | 71/75 |
 
-- **失分几乎全部集中在图形推理**：三卷共错 34 题，图形推理占 22 题；定义判断、类比推理、逻辑判断三块 25 题全对，政治理论加常识判断 105 题全对。
+- **国考三卷的失分几乎全部集中在图形推理**：三卷共错 34 题，图形推理占 22 题；定义判断、类比推理、逻辑判断三块 25 题全对，政治理论加常识判断 105 题全对。
+- **浙江 A 类是双重失分**：20 道错题里图形 7 题、政治 3 题（浙江本地时政表述）、言语 5 题、定义/类比/逻辑 4 题、资料 1 题。数量关系反而 20/20 满分。
 - 短板性质是**图像判读精度**而非方法缺失：思路里能写出该看的维度（平移、叠加、对称、点线面、空间重构），但落到位图上读黑格坐标、灰阶层次、折叠邻接时会看错。离线作答用的是 160dpi 页面渲染图。
-- 非图形部分三卷合计 **353 / 365（96.7%）**，与 Antigravity、ChatGPT 基本持平；总分差距全部由图形推理造成。
-- 详细分项、考点统计、可复现 key 与结论见 [DeepSeek 粉笔实测记录](./records/deepseek-fenbi-records.md)；六卷 740 题离线作答与逐题思路见 [records/deepseek-answers/](./records/deepseek-answers/)。
-- 说明：DeepSeek 的用时（26–44 秒）是脚本填答与交卷的墙上时间，推理发生在离线阶段，与另两个模型的人工节奏口径不同，比较时不宜连用时一并比较。
+- 国考非图形部分三卷合计 **353 / 365（96.7%）**，与 Antigravity、ChatGPT 基本持平；总分差距全部由图形推理造成。
+- 详细分项、考点统计、可复现 key 与结论见 [DeepSeek 粉笔实测记录](./records/deepseek-fenbi-records.md)；六卷 740 题离线作答与逐题思路见 [records/deepseek-answers/](./records/deepseek-answers/)（浙江 B/C 与安徽卷已离线作答、尚未上粉笔实测）。
+- 说明：DeepSeek 的用时（26–46 秒）是脚本填答与交卷的墙上时间，推理发生在离线阶段，与另两个模型的人工节奏口径不同，比较时不宜连用时一并比较。
 
 ---
 
