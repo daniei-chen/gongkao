@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="422" viewBox="0 0 900 422" role="img" aria-labelledby="title desc">
+  <title id="title">安徽行测第 92 题，先把中图左右翻转，再和左图去同存异</title>
+  <desc id="desc">第二行的短底边翻转到右侧，结果保留左下角。第三行抵消底边、右边和右上半斜线，得到选项 C。</desc>
+  <rect width="900" height="422" rx="14" fill="#f5f8fc"/>
+  <rect x="675" y="12" width="208" height="345" rx="12" fill="#e1f4f1"/>
+  <path d="M20 207H880 M20 358H880" stroke="#c6d5e4"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#19314c" font-size="20" font-weight="600">
+    <text x="175" y="46">左图</text>
+    <text x="375" y="46">原中图</text>
+    <text x="575" y="46">中图左右翻转</text>
+    <text x="779" y="46" fill="#07675d">与左图去同存异</text>
+    <text x="60" y="139">第二行</text>
+    <text x="60" y="289">第三行</text>
+    <text x="853" y="290" fill="#07675d" font-size="26">C</text>
+    <g font-size="18" font-weight="400" text-anchor="start">
+      <text x="100" y="397">第二行跟踪短底边的位置</text>
+      <text x="526" y="397">第三行删除重合的线段</text>
+    </g>
+  </g>
+  <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M452 132H498 M487 121L498 132 487 143 M452 282H498 M487 271L498 282 487 293" stroke="#667e98" stroke-width="3"/>
+    <g stroke="#19314c" stroke-width="4">
+      <path d="M125 82H175V132H225V182H125Z"/>
+      <path d="M325 82H425V132H325Z M325 132V182H375V132"/>
+      <path d="M525 82H625V132H525Z M575 132V182H625V132"/>
+      <path d="M729 132H779V182H729Z M779 132V82H829V132" stroke="#07675d"/>
+      <path d="M125 232H225V332H125Z M125 232L175 282L225 232"/>
+      <path d="M325 232V332H425Z M325 332L375 282"/>
+      <path d="M625 232V332H525Z M625 332L575 282"/>
+      <path d="M829 232H729V332L779 282 M729 232L829 332" stroke="#07675d"/>
+    </g>
+    <path d="M125 182H175 M325 182H375 M575 182H625 M729 182H779 M52 390H84" stroke="#bd530c" stroke-width="6"/>
+    <path d="M125 332H225V232L175 282 M525 332H625V232L575 282 M477 390H509" stroke="#f5f8fc" stroke-width="7"/>
+    <path d="M125 332H225V232L175 282 M525 332H625V232L575 282 M477 390H509" stroke="#b03859" stroke-dasharray="7 7" stroke-width="4"/>
+  </g>
+</svg>

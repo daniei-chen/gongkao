@@ -39,10 +39,10 @@
 | 2027 天津市考 | **95.2** | 114 / 120 | 6 | 0 | 11 分 23 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#天津逐题核对) · [6 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#天津卷) |
 | 2027 四川省考 / 选调 | **96** | 96 / 100 | 4 | 0 | 11 分 35 秒 | [答题卡](./records/chatgpt-gd-tj-sc-2027.md#四川逐题核对) · [4 题复盘](./records/chatgpt-gd-tj-sc-2027-review.md#四川卷) |
 | **2027 九场小计** | **96.19** | **1011 / 1050** | **39** | **0** | | 按题正确率 **96.29%** |
-| 2026 安徽省考 | **98.4** | 123 / 125 | 2 | 0 | 25 分 9 秒 | [分项成绩](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [作答草稿](./records/chatgpt-answer-drafts.md#2026-安徽省考) · [125 题复盘](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
+| 2026 安徽省考 | **98.4** | 123 / 125 | 2 | 0 | 25 分 9 秒 | [分项成绩](./records/chatgpt-fenbi-records.md#安徽卷分项成绩) · [作答草稿](./records/chatgpt-answer-drafts.md#2026-安徽省考) · [第 83、92 题复盘](./records/chatgpt-anhui-2026-review.md) · [125 题复盘](./records/chatgpt-fenbi-records.md#安徽卷按题号复盘) |
 | **十场等权均分 / 累计题数** | **96.41** | **1134 / 1175** | **41** | **0** | | [成绩核验记录](./records/chatgpt-fenbi-records.md) |
 
-- **安徽**判断推理答对 33/35，其他五个模块全对。交卷截图未显示两道错题的具体题号，作答草稿仅供复盘参考。
+- **安徽**判断推理答对 33/35，其他五个模块全对。逐题对照草稿和粉笔同卷答案，只有[第 83 题 C → B](./records/chatgpt-anhui-2026-review.md#q83)和[第 92 题 B → C](./records/chatgpt-anhui-2026-review.md#q92)不同。原场次的逐题实选未能读回。
 - **广东、天津、四川**共答对 298/310 题。查看[分项成绩和 310 题实选对照](./records/chatgpt-gd-tj-sc-2027.md)及[12 道错题复盘](./records/chatgpt-gd-tj-sc-2027-review.md)。
 - **浙江**三卷有大量同题，B、C 卷复用了先前的作答，每卷还含 2 道按提示选 A 得分的缺失题。上表按场次累计，重复题照计。详见[分项成绩和跨卷题号](./records/chatgpt-zhejiang-2027.md)及[20 次错误对应的 8 道题](./records/chatgpt-zhejiang-2027-review.md)。
 
@@ -228,6 +228,7 @@ gongkao/
     ├── chatgpt-zhejiang-2027.md                # 浙江三卷成绩与 345 个实选、粉笔答案
     ├── chatgpt-zhejiang-2027-review.md         # 浙江 8 道错题的跨卷复盘
     ├── chatgpt-answer-drafts.md                # ChatGPT 385 题作答草稿与复盘
+    ├── chatgpt-anhui-2026-review.md            # 安徽 98.4 分场次第 83、92 题复盘与图解
     ├── anhui-2026-{knowledge,review,reasoning}.md
     └── screenshots/                            # 粉笔官方成绩单与练习历史截图
 ```
