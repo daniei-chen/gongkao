@@ -1,6 +1,8 @@
 # 行测真题、做卷记录与粉笔自动化 Skill
 
-用原题号查解法，按工具查战绩。这里收录 2027 国考三卷和 2026 安徽省考网友回忆版的真题资料、实测成绩与解法复盘。两个 Skill 分目录安装，各自保留作答记录和核验依据，并共享实测验证的粉笔全站路由与 DOM 图谱。
+这里收录 2027 国考三卷和 2026 安徽省考行测网友回忆版的题目、解法和粉笔练习记录。ChatGPT 与 Antigravity 的 Skill 可分别安装，同一套卷的成绩按做卷工具分开记录。
+
+**[下载 ChatGPT / Codex Skill（ZIP）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-practice.zip)** · [下载离线题库导航（HTML）](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-map.html) · [在线查页面功能](./.agents/skills/fenbi-practice/references/page-map.md) · [查国考 7 道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题)
 
 | 工具 | 成绩与复盘 | 自动化入口 |
 | --- | --- | --- |
@@ -19,35 +21,55 @@
 
 ## ChatGPT / Codex 练习记录
 
-2026 年 12 月 13 日，ChatGPT / Codex 在粉笔完成了 2027 国考行测三套网友回忆版试卷（等权平均 **98.13 分**）与 2026 安徽省考行测（**98.4 分**），各卷成绩已逐条核对[粉笔练习历史截图](./records/screenshots/chatgpt-guokao-2027-history.png)。
+2026 年 12 月 13 日，ChatGPT / Codex 在粉笔完成了 2027 国考行测三套网友回忆版。三卷等权平均 **98.13 分**，共 395 题，答对 388 题、答错 7 题、未答 0 题。三场得分见[粉笔练习历史截图](./records/screenshots/chatgpt-guokao-2027-history.png)，答题情况与用时取自各场成绩报告。安徽卷单独统计。
 
-| 试卷 | 得分 | 粉笔记录 |
-| --- | ---: | --- |
-| 2027 国考地市级 | **99.2 / 100** | 已交卷，答对 129 / 130，唯一错题为第 44 题 |
-| 2027 国考行政执法卷 | **99.2 / 100** | 已交卷，练习历史显示难度 4.3 |
-| 2027 国考副省级 | **96 / 100** | 已交卷，练习历史显示难度 4.3 |
-| 2026 安徽省考 | **98.4 / 100** | 已交卷，答对 123 / 125，判断推理 33 / 35，其余模块全对 |
+| 试卷 | 粉笔得分 | 答对 / 题量 | 平台用时 | 错题（本场报告题号） |
+| --- | ---: | ---: | ---: | --- |
+| 2027 国考地市级 | **99.2 / 100** | 129 / 130 | 33 分 21 秒 | [第 44 题](./records/chatgpt-answer-drafts.md#2027-国考地市级) |
+| 2027 国考行政执法卷 | **99.2 / 100** | 129 / 130 | 22 分 9 秒 | [第 102 题](./records/chatgpt-answer-drafts.md#2027-国考行政执法卷) |
+| 2027 国考副省级 | **96 / 100** | 130 / 135 | 37 分 33 秒 | 第 44、57、90、111、112 题 |
+| 2026 安徽省考 | **98.4 / 100** | 123 / 125 | 25 分 9 秒 | [判断推理 33 / 35](./records/chatgpt-fenbi-records.md#安徽卷分项成绩)，两道错题的题号未确认 |
 
-查看[成绩与分项用时](./records/chatgpt-fenbi-records.md)或[作答草稿与复盘](./records/chatgpt-answer-drafts.md)。地市级第 44 题已核对粉笔判卷，行政执法卷第 102 题仅有草稿与参考答案的比对结果。
+- [成绩报告与七道错题](./records/chatgpt-fenbi-records.md#国考三卷成绩报告与错题)逐题列出实选和正确答案。行政执法卷错题在本场是第 **102** 题，解析页的“题目来源”标为第 **111** 题。
+- [385 题作答草稿与复盘](./records/chatgpt-answer-drafts.md)覆盖行政执法卷 130 题、地市级卷 130 题和安徽卷 125 题。副省级卷缺少完整草稿，保留已核实的判卷结果。
 
-### 在 Codex 中安装和调用 ChatGPT 自动化包
+## 在 Codex 中安装和调用 `fenbi-practice`
 
-打开本仓库作为 Codex 工作区，或在 Codex 中输入下面的安装指令。也可把完整的 [fenbi-practice 目录](./.agents/skills/fenbi-practice)放到 `$CODEX_HOME/skills/`。安装后重启 Codex 以加载技能。
+打开本仓库作为 Codex 工作区即可使用。跨项目使用时，可[下载 ZIP](https://github.com/daniei-chen/gongkao/raw/refs/heads/main/downloads/fenbi-practice.zip) 并将其中的 [fenbi-practice 目录](./.agents/skills/fenbi-practice)解压到 `$CODEX_HOME/skills/`。确认入口文件为 `$CODEX_HOME/skills/fenbi-practice/SKILL.md`，然后重启 Codex。也可以在 Codex 中用安装器安装。
 
 ```text
 $skill-installer 请安装 https://github.com/daniei-chen/gongkao/tree/main/.agents/skills/fenbi-practice
 ```
 
-按需要选择一种调用方式：
+默认直连内置浏览器，不接管系统鼠标和键盘。直连不可用时保留原页面，可继续用已有文件或截图核对。只有明确要求使用桌面控制时才启用 Windows 前台适配器。按需要选用下面的指令。
 
 ```text
+$fenbi-practice 用内置浏览器定位安徽省考模拟卷，核对两层分类，列出前几套卷名，先不开卷。
+$fenbi-practice 查判断推理里的特殊问法，展开到对应层级，先不开始练习。
+$fenbi-practice 在练习历史的试卷栏核对指定场次，列出报告中的错题号、实选、正确答案和用时。
 $fenbi-practice 在粉笔题库切换到言语理解的逻辑填空，取一组题，逐题标出上下文线索和近义词区别。
 $fenbi-practice 读取当前安徽行测练习，核对材料和原图，按题号给答案与简明解法，先不填答。
 $fenbi-practice 在当前练习分批填写已核对的答案，逐题回读，核对一致后交卷，记录分数和可确认的错题。
 ```
 
-- 详见[浏览器操作与脚本示例](./.agents/skills/fenbi-practice/references/browser-adaptation.md)与新增的[粉笔全站路由与真实 DOM 图谱](./.agents/skills/fenbi-practice/references/site-map-and-dom.md)（含题库大厅背景图卡 `main li` 定位、`app-exercise`/`app-resizable` 双栏骨架、跨节点 `答题卡` 计数陷阱、左侧安全点击偏移与 `/solution/` 解析页错题特征）。
-- 默认通过内置浏览器接口操作当前标签页。直连不可用时，保留页面原状，继续处理已有资料。只有用户明确要求使用桌面控制时才启用 Windows 前台适配器。离线解析、分批和审计使用 Python 3.10+ 标准库。
+### 查入口、切题型与核对成绩
+
+下载[离线导航](./downloads/fenbi-map.html)后用浏览器打开 `fenbi-map.html`。在“行测题型”搜“逻填 搭配”可查完整路径，在“页面功能”搜“安徽模拟卷”可查筛选入口。点结果旁的“问法”，再点“复制问法”，即可把请求粘贴到 Codex。查目录无需登录粉笔。
+
+| 要做的事 | 可查资料 |
+| --- | --- |
+| 定位行测、申论、套卷、历史和错题入口 | [页面导航](./.agents/skills/fenbi-practice/references/page-map.md)按 13 个区域列出 83 项功能与状态。56 项通过内置浏览器核对，20 项仅定位到入口，7 项依据先前截图或练习记录整理。 |
+| 在同名题型之间切换 | [行测六模块目录](./.agents/skills/fenbi-practice/references/xingce-paths.txt)含 302 条路径，其中 234 条为末级考点。查询时可用 32 个简称和上级模块缩小范围。 |
+| 读取题目、核对材料和填答 | [浏览器操作与脚本](./.agents/skills/fenbi-practice/references/browser-adaptation.md) · [网页结构与 DOM 图谱](./.agents/skills/fenbi-practice/references/site-map-and-dom.md) · [卷面、答题卡与交卷](./.agents/skills/fenbi-practice/references/exercise-view.md) |
+| 核对已完成场次与错题 | [报告读取示例](./.agents/skills/fenbi-practice/references/report-reader.md)演示如何按卷名、日期和分数匹配历史，再核对题数、用时与判卷。 |
+
+在 `fenbi-practice` 目录中可用 Python 3.10+ 标准库查询考点或重新生成离线导航。
+
+```bash
+python -B -X utf8 scripts/find_topic.py 逻填 搭配 --json
+python -B -X utf8 scripts/find_topic.py 特殊问法 --module 判断 --json
+python -B -X utf8 scripts/build_map.py --output fenbi-map.html
+```
 
 ---
 
@@ -96,12 +118,17 @@ gongkao/
 │       ├── fenbi-practice/                   # ChatGPT / Codex 粉笔练习 Skill 包
 │       │   ├── SKILL.md                      # 技能入口
 │       │   ├── agents/openai.yaml            # 显示名称、描述、默认调用提示
+│       │   ├── assets/map.html               # 离线导航模板
 │       │   ├── references/
+│       │   │   ├── page-map.md               # 页面功能、路径和核验范围
+│       │   │   ├── xingce-paths.txt          # 行测六模块逐层目录
+│       │   │   ├── exercise-view.md          # 卷面、材料组与答题卡
+│       │   │   ├── report-reader.md          # 练习历史、成绩与错题
 │       │   │   ├── browser-adaptation.md     # 浏览器接口与 Windows 前台适配器说明
 │       │   │   ├── site-map-and-dom.md       # 粉笔全站路由、DOM 图谱与稳定性避坑
 │       │   │   ├── solving-playbook.md       # 六模块解题手册
 │       │   │   └── worked-examples.md        # 国考三卷 27 道精讲
-│       │   └── scripts/                      # 取题、计划、分批、回读、Windows 适配器与单元测试
+│       │   └── scripts/                      # 题型查询、导航生成、取题、填答、回读、报告解析与测试
 │       └── fenbi-exam-automation/            # Antigravity 粉笔全站自动化 Skill 包 (v2.0)
 │           ├── SKILL.md                      # 通用入口与 6 步全站执行流
 │           ├── references/
@@ -111,6 +138,9 @@ gongkao/
 │               ├── parse_fenbi_dump.py       # 抓取 div.ti JSON 转 Markdown/JSON 试卷
 │               ├── build_fill_chunks.py      # 支持 JSON/TXT 答案切分 5 题微批次 & 25 题块
 │               └── audit_clicks.py           # 交卷前审计 transcript.jsonl 防漏选漂移
+├── downloads/
+│   ├── fenbi-practice.zip                    # ChatGPT / Codex 完整技能包
+│   └── fenbi-map.html                        # 可独立打开的题库导航
 ├── exams/
 │   ├── 2027-guokao-xingce/
 │   │   ├── 01-副省级/                        # 原卷 PDF + 解析

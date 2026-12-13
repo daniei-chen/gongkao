@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>粉笔题库导航 · 离线查阅</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182d33;--muted:#53676d;--line:#dfe7e6;--green:#056d5f;--mint:#dff4ec;--paper:#f5f7f6}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;padding:0}
+:focus-visible{outline:3px solid #4496ed;outline-offset:3px}button:disabled{cursor:auto;opacity:.52}
+.wrap{width:min(1140px,92%);margin:auto}.flex{display:flex;align-items:center;gap:12px}.split{justify-content:space-between}
+header{background:#12393a;color:white;padding:29px 0 26px}
+.brand{gap:14px}h1{font-size:clamp(22px,3vw,29px);letter-spacing:.04em;line-height:1.35}
+.brand svg{height:44px;width:44px;flex:none}.sub{color:#c0d8d7;font-size:13px;margin-top:3px}
+.status{font-size:13px;color:#d4eae6;text-align:right}.status b{color:#91e1bf;font-weight:500}
+.search{margin-top:22px;padding:0 16px;background:white;color:var(--muted);border-radius:11px;gap:10px}
+.search:focus-within{box-shadow:0 0 0 3px #8edcc8}.search svg{width:21px;flex:none}
+input[type=search]{min-width:0;padding:13px 0;width:100%;outline:0;border:0;color:var(--ink);font-size:16px;background:transparent}
+input::placeholder{color:#687f81}.reset{white-space:nowrap;font-size:14px;color:var(--green);padding:6px 0 6px 12px;border-left:1px solid var(--line)}
+.toolbar{border-bottom:1px solid var(--line);background:white;position:sticky;top:0;z-index:2}
+.modes{gap:24px}.modes button{display:flex;align-items:center;gap:8px;padding:14px 0 12px;border-bottom:3px solid transparent;color:var(--muted)}
+.modes button[aria-pressed=true]{color:var(--green);border-color:var(--green);font-weight:650}
+.number{font-size:13px;font-variant-numeric:tabular-nums;padding:0 7px;border-radius:6px;background:var(--paper)}
+[aria-pressed=true] .number{background:var(--mint)}.hint{font-size:13px;color:var(--muted)}
+main.wrap{display:grid;grid-template-columns:218px minmax(0,1fr);gap:30px;align-items:start;margin-top:26px;margin-bottom:60px}
+aside{position:sticky;top:80px;max-height:calc(100vh - 96px);overflow:auto}
+aside h2{font-size:13px;margin:0 12px 8px;color:var(--muted);font-weight:500}
+#groups button{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;width:100%;border-radius:8px;text-align:left;gap:6px}
+#groups button:hover{background:#e9f0ee}#groups [aria-pressed=true],#groups [aria-pressed=true]:hover{background:var(--mint);color:var(--green);font-weight:650}
+#groups span{font-size:13px;font-variant-numeric:tabular-nums}#groupSelect{display:none}
+select{border:1px solid #cfdad9;padding:7px 10px;border-radius:8px;background:white;font-size:14px;max-width:100%}
+.results{min-width:0}.heading{flex-wrap:wrap;gap:8px}.heading h2{font-size:21px}.heading span{font-size:14px;color:var(--muted);margin-left:10px;font-weight:400}
+#legend{display:flex;gap:8px 18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:12px 0 17px}
+.tag{display:inline-block;font-size:12px;line-height:1.6;padding:2px 8px;background:var(--mint);color:#055d50;border-radius:5px;white-space:nowrap;font-weight:550;margin-right:7px;vertical-align:2px}
+[data-tag=入口]{color:#885312;background:#fff0d4}[data-tag=留存],[data-tag=分支],[data-tag=模块]{color:#445994;background:#e8edff}
+[data-tag=末级],[data-tag=全部]{color:var(--muted);background:#edf2f2}
+#list{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.section{background:#eaf0ed;font-size:14px;font-weight:600;padding:9px 20px;color:#385650}
+article{padding:17px 20px;overflow-wrap:anywhere}article+article{border-top:1px solid #e8eeee}article:hover{background:#fcfdfc}
+h3{font-size:17px;line-height:1.55}.route{color:var(--green);font-size:14px;margin-top:5px}
+.note{font-size:14px;color:var(--muted);margin-top:5px}.topic{padding:12px 20px}.topic .route{color:#48645f;margin-top:2px}
+.action{color:var(--green);background:white;border:1px solid #c8ded7;border-radius:7px;padding:5px 11px;font-size:13px;flex:none}
+.action:hover{background:var(--mint);border-color:#acd2c6}#empty{text-align:center;padding:44px 12px}
+#empty button{margin-top:12px}footer{font-size:13px;color:var(--muted);padding:18px 2px;gap:10px;flex-wrap:wrap}
+footer a{color:var(--green)}dialog{border:none;border-radius:16px;padding:24px;width:min(510px,92vw);color:var(--ink)}
+dialog::backdrop{background:#142f3280}dialog h2{font-size:20px}#close{font-size:23px;padding:0 6px;line-height:1.3}
+#phrase{margin:18px 0;padding:14px;border-radius:10px;background:var(--paper);user-select:all;overflow-wrap:anywhere}
+#copy{padding:8px 14px;border-radius:8px;background:var(--green);font-weight:550;color:white;white-space:nowrap}
+@media(max-width:820px){
+ main.wrap{display:block;margin-top:16px}aside{position:static;margin-bottom:14px;max-height:none}
+ #groups,aside h2,.toolbar .hint{display:none}#groupSelect{display:block;width:100%}.modes{gap:22px}
+}
+@media(max-width:560px){
+ header{padding:18px 0 16px}.brand{gap:10px}.brand svg{width:36px;height:36px}.status{font-size:12px}.sub{font-size:12px}
+ .search{margin-top:16px;padding:0 11px;gap:7px}.search svg{width:17px}.reset{font-size:13px;padding-left:8px}
+ input[type=search]{padding:11px 0}.heading h2{font-size:18px}.heading span{margin-left:7px;font-size:13px}
+ .modes{width:100%;justify-content:space-around;gap:4px}.modes button{padding:11px 0 10px;font-size:14px;gap:5px}
+ article,.topic,.section{padding:12px 13px}.section{padding-block:8px}h3{font-size:16px}.action{padding:4px 8px}
+ #legend{gap:6px 12px;font-size:12px}#legend .tag{margin-right:4px}.tag{vertical-align:1px}
+ dialog{padding:18px}dialog .flex{flex-wrap:wrap}
+}
+</style>
+<header id="top">
+  <div class="wrap">
+    <div class="flex split">
+      <div class="flex brand">
+        <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+          <rect width="44" height="44" rx="13" fill="#a4efd1"/>
+          <path d="M22 8v28M13 12h17l5 5-5 5H13zM31 25H14l-5 5 5 5h17z" stroke="#12393a" stroke-linejoin="round" stroke-width="2.4" fill="#a4efd1"/>
+        </svg>
+        <div><h1>粉笔题库导航</h1><p class="sub" id="scope"></p></div>
+      </div>
+      <p class="status"><b>离线查阅</b><br><span id="date"></span></p>
+    </div>
+    <div class="search flex" role="search">
+      <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
+      <input id="query" aria-label="搜索功能和行测题型" type="search" autocomplete="off" placeholder="搜索功能或题型，如 安徽模拟卷、图推、逻填 搭配" spellcheck="false">
+      <button class="reset" id="reset">清空筛选</button>
+    </div>
+  </div>
+</header>
+<nav class="toolbar" aria-label="切换索引">
+  <div class="wrap flex split">
+    <div class="modes flex">
+      <button id="pages">页面功能 <span class="number" id="nPages"></span></button>
+      <button id="topics">行测题型 <span class="number" id="nTopics"></span></button>
+    </div>
+    <p class="hint">用空格组合关键词，例如「逻辑填空 搭配」</p>
+  </div>
+</nav>
+<main class="wrap">
+  <aside><h2 id="groupLabel">分类筛选</h2><div id="groups"></div><select id="groupSelect" aria-label="选择区域或模块"></select></aside>
+  <section class="results" aria-labelledby="heading">
+    <div class="heading flex split">
+      <h2 id="heading" aria-live="polite"></h2>
+      <select id="filter" aria-label="选择证据或节点类型"></select>
+    </div>
+    <div id="legend"></div>
+    <div id="list"></div>
+    <div id="empty" hidden><p>未找到匹配项，可减少关键词或清空筛选。</p><button class="action">清空筛选</button></div>
+    <noscript>请在浏览器中允许本地脚本，以便使用离线索引。</noscript>
+    <footer class="flex split"><p>路径以粉笔当前页面为准。查阅与复制均不会操作粉笔账号。</p><a href="#top">返回顶部 ↑</a></footer>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle">
+  <div class="flex split"><h2 id="dialogTitle">可以这样问 ChatGPT</h2><button id="close" aria-label="关闭">×</button></div>
+  <p id="phrase"></p>
+  <div class="flex split"><p class="hint" id="status" role="status"></p><button id="copy">复制问法</button></div>
+</dialog>
+<script id="source" type="application/json">__FENBI_MAP_DATA__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const source = JSON.parse($('source').textContent);
+const sections = {
+  pages: {name:'页面功能', group:'区域', filter:'证据', labels:{直连:'现场查看',入口:'仅见入口',留存:'留存截图'}},
+  topics: {name:'行测题型', group:'模块', filter:'类型', labels:{模块:'一级目录',分支:'有下级',全部:'模块内的全部题型',末级:'无下级'}}
+};
+const join = path => path.join('  ›  ');
+const parents = new Set(source.topics.map(path => join(path.slice(0,-1))));
+const rows = {
+  pages: source.pages.map(([group,title,route,note,type])=>({group,title,route,note,type})),
+  topics: source.topics.map(path=>({group:path[0], title:path.at(-1), route:join(path),
+    type:path.length === 1 ? '模块' : path.at(-1) === '全部' ? '全部' : parents.has(join(path)) ? '分支' : '末级'}))
+};
+const unique = list => [...new Set(list)];
+const groups = key => unique(rows[key].map(item=>item.group));
+const normal = text => text.normalize('NFKC').toLowerCase().replace(/\s/g,'');
+const aliases = new Map(Object.entries(source.aliases || {}).map(([key,value])=>[normal(key),normal(value)]));
+for(const row of [...rows.pages,...rows.topics]) {
+  row.search = [row.group,row.title,row.route,row.note,row.type].map(value=>normal(value||'')).join(' ');
+}
+$('scope').textContent = `${rows.pages.length} 项功能 · ${rows.topics.length} 条行测路径`;
+$('date').textContent = source.date || '本地索引';
+let mode = 'pages', group = '', filter = '';
+function element(tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return el;
+}
+function badge(text) {
+  const el = element('span',text,'tag');
+  el.dataset.tag = text;
+  return el;
+}
+function selectMode(key) {
+  mode = key;
+  filter = group = '';
+  const section = sections[mode];
+  for(const name of Object.keys(sections)) $(name).setAttribute('aria-pressed',name===mode);
+  $('filter').replaceChildren(new Option('全部'+section.filter,''));
+  $('legend').replaceChildren();
+  for (const [tag,desc] of Object.entries(section.labels)) {
+    $('filter').add(new Option(tag,tag));
+    const item = element('span');
+    item.append(badge(tag),desc);
+    $('legend').append(item);
+  }
+  $('groupLabel').textContent = mode==='pages' ? '题库区域' : '公考笔试 · 行测';
+  $('groups').replaceChildren();
+  $('groupSelect').replaceChildren();
+  for(const name of ['',...groups(mode)]) {
+    const label = name || '全部'+section.group;
+    const btn = element('button',label);
+    btn.dataset.group = name;
+    btn.append(element('span'));
+    btn.onclick = ()=>chooseGroup(name);
+    $('groups').append(btn);
+    $('groupSelect').add(new Option(label,name));
+  }
+}
+function chooseGroup(name) {
+  group = name;
+  render();
+  window.scrollTo(0,0);
+}
+function showPhrase(row) {
+  $('phrase').textContent = mode==='topics'
+    ? `用内置浏览器在粉笔公考笔试的行测目录中找到「${row.route}」，核对上级分类，告诉我这里有哪些选项。不要开始练习，也不要操作桌面鼠标。`
+    : `用内置浏览器帮我查一下粉笔题库「${row.group}」里的「${row.title}」入口。告诉我实际路径和注意事项，只查看，不开启练习、不提交、不改动账号，也不要操作桌面鼠标。`;
+  $('status').textContent = '复制后可粘贴到对话中。';
+  $('dialog').showModal();
+}
+function article(row) {
+  const card = element('article',null,mode==='topics'?'topic':'');
+  const line = element('div',null,'flex split');
+  const heading = element('h3');
+  heading.append(badge(row.type),row.title);
+  const ask = element('button','问法','action');
+  ask.setAttribute('aria-label','查看问法 '+row.route);
+  ask.onclick = ()=>showPhrase(row);
+  line.append(heading,ask);
+  card.append(line,element('p',row.route,'route'));
+  if(row.note) card.append(element('p',row.note,'note'));
+  return card;
+}
+function render(autoSwitch=false) {
+  const terms = $('query').value.normalize('NFKC').toLowerCase().split(/[\s>›→]+/).filter(Boolean);
+  const match = row => terms.every(word=>row.search.includes(word) ||
+    (aliases.has(word) && row.search.includes(aliases.get(word))));
+  const matches = {pages:rows.pages.filter(match),topics:rows.topics.filter(match)};
+  $('nPages').textContent = matches.pages.length;
+  $('nTopics').textContent = matches.topics.length;
+  if(autoSwitch && terms.length && !group && !filter && !matches[mode].length) {
+    const other = mode==='pages'?'topics':'pages';
+    if(matches[other].length) selectMode(other);
+  }
+  const options = matches[mode].filter(row=>!filter || row.type===filter);
+  const selected = options.filter(row=>!group || row.group===group);
+  $('groupSelect').value = group;
+  for(const btn of $('groups').children) {
+    const name = btn.dataset.group;
+    btn.setAttribute('aria-pressed',name===group);
+    btn.lastChild.textContent = options.filter(row=>!name||row.group===name).length;
+  }
+  const summary = mode==='pages'?`${selected.length} 项功能`:`${selected.length} 条路径`;
+  $('heading').replaceChildren(group || sections[mode].name,element('span',summary));
+  const content = document.createDocumentFragment();
+  for(const name of groups(mode)) {
+    const items = selected.filter(row=>row.group===name);
+    if(!items.length) continue;
+    if(!group) content.append(element('div',name,'section'));
+    for(const row of items) content.append(article(row));
+  }
+  $('list').replaceChildren(content);
+  $('list').hidden = !selected.length;
+  $('empty').hidden = !!selected.length;
+}
+function reset() {
+  $('query').value = '';
+  selectMode(mode);
+  render();
+  window.scrollTo(0,0);
+  $('query').focus();
+}
+for(const key of Object.keys(sections)) $(key).onclick = ()=>{selectMode(key);render();window.scrollTo(0,0)};
+$('filter').onchange = e=>{filter=e.target.value;render()};
+$('groupSelect').onchange = e=>chooseGroup(e.target.value);
+$('query').oninput = ()=>render(true);
+$('reset').onclick = $('empty').querySelector('button').onclick = reset;
+$('close').onclick = ()=>$('dialog').close();
+$('copy').onclick = async()=>{
+  try {
+    await navigator.clipboard.writeText($('phrase').textContent);
+    $('status').textContent = '已复制。';
+  } catch {
+    window.getSelection().selectAllChildren($('phrase'));
+    $('status').textContent = '请手动复制上面的文字。';
+  }
+};
+selectMode(mode);
+render();
+</script>
+</html>

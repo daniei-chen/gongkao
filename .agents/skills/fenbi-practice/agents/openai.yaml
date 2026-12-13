@@ -1,4 +1,4 @@
 interface:
-  display_name: "粉笔行测练习"
-  short_description: "内置浏览器切换粉笔行测题型、提取试卷、分批填答和逐题核验"
-  default_prompt: "请用 $fenbi-practice 直连内置浏览器查看粉笔练习，按模块解题并逐题核对答案，不接管桌面鼠标或键盘。仅在我要求时填写或交卷。"
+  display_name: "粉笔题库导航与行测练习"
+  short_description: "直连内置浏览器查粉笔题型、筛选套卷、取题填答、核对历史和错题"
+  default_prompt: "请用 $fenbi-practice 直连内置浏览器，按我的要求定位粉笔题型、练习或报告，核对完整路径和当前场次。不接管桌面鼠标或键盘。仅在我要求时开启练习、填答或交卷。"
