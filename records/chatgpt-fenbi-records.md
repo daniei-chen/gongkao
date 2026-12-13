@@ -32,7 +32,7 @@
 
 全卷正确率按答对数除以总题数计算。模块用时按平台显示转录，包含网页填答操作。
 
-[三套共 385 题作答草稿与复盘](./chatgpt-answer-drafts.md) · [六模块解题方法](../.agents/skills/fenbi-practice/references/solving-playbook.md) · [国考 27 题精讲](../.agents/skills/fenbi-practice/references/worked-examples.md) · [浏览器操作与核验](../.agents/skills/fenbi-practice/references/browser-adaptation.md)
+[三套共 385 题作答草稿与复盘](./chatgpt-answer-drafts.md) · [六模块解题方法](../.agents/skills/fenbi-practice/references/solving-playbook.md) · [国考 27 题精讲](../.agents/skills/fenbi-practice/references/worked-examples.md) · [全站路由与 DOM 图谱](../.agents/skills/fenbi-practice/references/site-map-and-dom.md) · [ChatGPT / Codex 适配器与核验](../.agents/skills/fenbi-practice/references/adapters/chatgpt-codex-windows.md)
 
 ## 安徽卷分项成绩
 

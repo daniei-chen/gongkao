@@ -2,7 +2,7 @@
 
 本手册面向粉笔题库、公开练习卷和用户提供的备考材料。重点是把题干、选项、图表、推理过程、答案和网页题号连成可复核的记录。题量、模块顺序、分值和考试政策以当前试卷说明及最新官方公告为准。
 
-[按六模块查 27 道国考例题](./worked-examples.md) · [查看浏览器取题和回读方法](./browser-adaptation.md)
+[按六模块查 27 道国考例题](./worked-examples.md) · [全站路由与 DOM 图谱](./site-map-and-dom.md) · [ChatGPT/Codex 取题与回读](./adapters/chatgpt-codex-windows.md) · [Antigravity 沙箱规范](./adapters/antigravity-webview.md)
 
 ## 一、读题、提取和编号
 

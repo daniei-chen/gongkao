@@ -47,7 +47,7 @@
 
 ## 四、技术复盘：如何让网页自动做题稳定跑到满分
 
-从 92.8 → 96 → 100 分的实战过程中，沉淀出已打包进本仓库 [fenbi-exam-automation Skill](../.agents/skills/fenbi-exam-automation/SKILL.md) 的关键工程经验：
+从 92.8 → 96 → 100 分的实战过程中，沉淀出已整合进本仓库统一跨平台包 [fenbi-practice Skill](../.agents/skills/fenbi-practice/SKILL.md)（[Antigravity 适配器规范](../.agents/skills/fenbi-practice/references/adapters/antigravity-webview.md)）的关键工程经验：
 
 1. **绕开 Webview 沙箱禁用 API**：在内置浏览器中禁用 `page.evaluate` / `.all()` / `.allAttributeValues()`，统一使用 `locator.nth(i)` 与 `innerText()` / `getAttribute()` 分批提取题干和图表。
 2. **用 Python 固化硬核验算**：数量关系、三维正方体折叠、4×4 网格状态 BFS 与资料分析大表格全部由本地 Python 脚本精确演算，实现 **数量关系 35/35（100%）**、**资料分析 60/60（100%）**。

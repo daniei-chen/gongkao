@@ -1,4 +1,4 @@
 interface:
-  display_name: "粉笔行测练习"
-  short_description: "内置浏览器切换粉笔行测题型、提取试卷、分批填答和逐题核验"
-  default_prompt: "请用 $fenbi-practice 直连内置浏览器查看粉笔练习，按模块解题并逐题核对答案，不接管桌面鼠标或键盘。仅在我要求时填写或交卷。"
+  display_name: "粉笔题库通用自动化与解题 (v3.0)"
+  short_description: "跨平台统一粉笔 Skill（兼容 ChatGPT/Codex/Claude 与 Antigravity）：取题、六模块解题、安全填答、审计交卷"
+  default_prompt: "请使用 $fenbi-practice 查看当前粉笔练习页或题库目录（依据适配规范操作，不私自接管桌面），按模块逐题核对答案，并在确认要求后再分批填答、审计与交卷。"

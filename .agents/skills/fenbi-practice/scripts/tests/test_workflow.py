@@ -170,5 +170,69 @@ class FillAndAuditTests(unittest.TestCase):
             self.assertEqual(report['missing'], [2])
 
 
+class UnifiedAdapterCliTests(unittest.TestCase):
+    def test_build_fill_chunks_answers_json_and_text_modes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            ans_json = Path(folder) / 'ans.json'
+            ans_json.write_text(json.dumps({str(i): 'ABCD'[(i - 1) % 4] for i in range(1, 13)}), encoding='utf-8')
+            res = subprocess.run(
+                [sys.executable, '-B', '-X', 'utf8', SCRIPTS / 'build_fill_chunks.py',
+                 '--answers', str(ans_json), '--batch-size', '5', '--chunk-size', '10',
+                 '--expected', '12', '--json'],
+                capture_output=True, encoding='utf-8', timeout=15,
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            payload = json.loads(res.stdout)
+            self.assertEqual(payload['total'], 12)
+            self.assertEqual(len(payload['chunks']), 2)
+            self.assertEqual(payload['chunks'][0]['target_checked_count'], 10)
+            self.assertEqual(payload['chunks'][1]['batches'][0]['pairs'], [[11, 'C'], [12, 'D']])
+
+            res_txt = subprocess.run(
+                [sys.executable, '-B', '-X', 'utf8', SCRIPTS / 'build_fill_chunks.py',
+                 '--answers', '1A 2B 3C', '--expected', '3'],
+                capture_output=True, encoding='utf-8', timeout=15,
+            )
+            self.assertEqual(res_txt.returncode, 0, res_txt.stderr)
+            self.assertIn('[[1, "A"], [2, "B"], [3, "C"]]', res_txt.stdout)
+
+    def test_audit_clicks_transcript_pass_and_fail(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            ans = root / 'ans.json'
+            ans.write_text(json.dumps({'1': 'A', '2': 'B', '3': 'C'}), encoding='utf-8')
+            last_step = root / 'step_last.json'
+            last_step.write_text(json.dumps({'value': {'checkedCount': 3}}), encoding='utf-8')
+
+            transcript = root / 'transcript.jsonl'
+            rows = [
+                {'tool_calls': [{'name': 'webview_browser', 'args': {
+                    'intention': 'batch 1',
+                    'script': 'const batch = [[1,"A"],[2,"B"],[3,"C"]];',
+                }}]},
+                {'content': '{"ok": true, "checkedCount": 3}'},
+            ]
+            transcript.write_text('\n'.join(json.dumps(r) for r in rows), encoding='utf-8')
+            ok_run = subprocess.run(
+                [sys.executable, '-B', '-X', 'utf8', SCRIPTS / 'audit_clicks.py',
+                 '--transcript', str(transcript), '--answers', str(ans),
+                 '--expected-count', '3', '--last-step-json', str(last_step)],
+                capture_output=True, encoding='utf-8', timeout=15,
+            )
+            self.assertEqual(ok_run.returncode, 0, ok_run.stderr)
+            self.assertIn('PASS:', ok_run.stdout)
+
+            # Corrupt live checkedCount -> must fail
+            last_step.write_text(json.dumps({'value': {'checkedCount': 2}}), encoding='utf-8')
+            fail_run = subprocess.run(
+                [sys.executable, '-B', '-X', 'utf8', SCRIPTS / 'audit_clicks.py',
+                 '--transcript', str(transcript), '--answers', str(ans),
+                 '--expected-count', '3', '--last-step-json', str(last_step)],
+                capture_output=True, encoding='utf-8', timeout=15,
+            )
+            self.assertEqual(fail_run.returncode, 1)
+            self.assertIn('FAIL:', fail_run.stderr)
+
+
 if __name__ == '__main__':
     unittest.main()

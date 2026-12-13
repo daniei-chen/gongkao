@@ -41,11 +41,11 @@
 
 ## 四、官方粉笔成绩单截图
 
-![2026安徽省考成绩单](../records/screenshots/04-anhui-2026-99.2.png)
+![2026安徽省考成绩单](./screenshots/04-anhui-2026-99.2.png)
 
 ---
 
-## 五、本次沉淀的新工程突破（已合并入 Skill v2.0）
+## 五、本次沉淀的新工程突破（已并入统一 Skill v3.0：[fenbi-practice](../.agents/skills/fenbi-practice/SKILL.md)）
 
 1. **Angular 懒水合轮询与拆分节点避坑**：发现在 `domcontentloaded` 瞬间页面仅挂载 60 个单选框（15 题），通过 `500ms` 轮询直至 `500` 个单选框再缓冲 `2500ms` 解决假未加载；同时证实粉笔将 `5` 与 `/125` 拆分在不同 `<span>` 中，`text=/\d+\/125/` 会挂起 30s 超时，改用 `input[type="radio"]:checked` `.count()` 瞬间读取进度。
 2. **百题后标签页冻结的“服务端缓存门禁交卷”兜底**：填完 125 题并经 `audit_clicks.py` 审计 125/125 通过后，原标签页触发 `SUBFRAME_TREE_UNAVAILABLE` / `EVAL_ISOLATED_TIMEOUT`；依托粉笔答案自动持久化机制，新开干净会话载入同一 `exercise` URL 并严格检验 `checkedCount === 125` 后一次完成两步交卷。
