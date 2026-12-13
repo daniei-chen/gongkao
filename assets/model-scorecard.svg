@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-label="Three-Model 10-Exam Scorecard Summary">
+  <defs>
+    <linearGradient id="scBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="indigoFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4338CA"/>
+    </linearGradient>
+    <linearGradient id="emeraldFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="amberFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .kicker { font: 700 11.5px "Segoe UI", "Microsoft YaHei", sans-serif; letter-spacing: 0.4px; }
+    .model-name { font: 700 17px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #0F172A; }
+    .big-num { font: 800 36px "Segoe UI", sans-serif; }
+    .denom { font: 600 14px "Segoe UI", sans-serif; fill: #64748B; }
+    .meta { font: 500 12.5px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #475569; }
+    .meta-bold { font: 700 12.5px "Segoe UI", "Microsoft YaHei", sans-serif; fill: #1E293B; }
+    .footer-txt { font: 600 12.5px "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif; fill: #334155; }
+    .pill-txt { font: 700 11px "Segoe UI", "Microsoft YaHei", sans-serif; }
+  </style>
+
+  <!-- Outer Container -->
+  <rect x="1" y="1" width="1198" height="262" rx="16" fill="url(#scBg)" stroke="#E2E8F0" stroke-width="2"/>
+
+  <!-- Card 1: Antigravity (Gemini) -->
+  <g transform="translate(20, 18)">
+    <rect width="372" height="190" rx="14" fill="#FFFFFF" stroke="#E0E7FF" stroke-width="1.5"/>
+    <path d="M 14 0 H 358 A 14 14 0 0 1 372 14 V 6 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="url(#indigoFill)"/>
+    <text x="20" y="34" class="kicker" fill="#4F46E5">TOP 1 · 十卷等权均分领跑</text>
+    <rect x="256" y="19" width="96" height="22" rx="11" fill="#EEF2FF"/>
+    <text x="304" y="34" text-anchor="middle" class="pill-txt" fill="#4338CA">3 次 100 满分</text>
+    <text x="20" y="60" class="model-name">Antigravity (Gemini)</text>
+    <text x="20" y="106" class="big-num" fill="#3730A3">97.22</text>
+    <text x="118" y="106" class="denom">/ 100 均分</text>
+    <text x="20" y="132" class="meta">累计答对 <tspan class="meta-bold">1142 / 1175</tspan>（正确率 <tspan class="meta-bold">97.19%</tspan>）</text>
+    <text x="20" y="152" class="meta">2027 九场均分 97.00 · 粤津川三连胜</text>
+    <!-- Progress bar -->
+    <rect x="20" y="166" width="332" height="8" rx="4" fill="#EEF2FF"/>
+    <rect x="20" y="166" width="322.8" height="8" rx="4" fill="url(#indigoFill)"/>
+  </g>
+
+  <!-- Card 2: ChatGPT (Codex) -->
+  <g transform="translate(414, 18)">
+    <rect width="372" height="190" rx="14" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1.5"/>
+    <path d="M 14 0 H 358 A 14 14 0 0 1 372 14 V 6 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="url(#emeraldFill)"/>
+    <text x="20" y="34" class="kicker" fill="#059669">TOP 2 · 高稳定发挥与全站基建</text>
+    <rect x="260" y="19" width="92" height="22" rx="11" fill="#ECFDF5"/>
+    <text x="306" y="34" text-anchor="middle" class="pill-txt" fill="#047857">国考 388/395</text>
+    <text x="20" y="60" class="model-name">ChatGPT (Codex)</text>
+    <text x="20" y="106" class="big-num" fill="#047857">96.41</text>
+    <text x="118" y="106" class="denom">/ 100 均分</text>
+    <text x="20" y="132" class="meta">累计答对 <tspan class="meta-bold">1134 / 1175</tspan>（正确率 <tspan class="meta-bold">96.51%</tspan>）</text>
+    <text x="20" y="152" class="meta">2027 九场均分 96.19 · 83 项全站映射</text>
+    <!-- Progress bar -->
+    <rect x="20" y="166" width="332" height="8" rx="4" fill="#ECFDF5"/>
+    <rect x="20" y="166" width="320.1" height="8" rx="4" fill="url(#emeraldFill)"/>
+  </g>
+
+  <!-- Card 3: DeepSeek Harness (DSH) -->
+  <g transform="translate(808, 18)">
+    <rect width="372" height="190" rx="14" fill="#FFFFFF" stroke="#FEF3C7" stroke-width="1.5"/>
+    <path d="M 14 0 H 358 A 14 14 0 0 1 372 14 V 6 H 0 V 14 A 14 14 0 0 1 14 0 Z" fill="url(#amberFill)"/>
+    <text x="20" y="34" class="kicker" fill="#D97706">CHALLENGER · 十卷全盲做实测</text>
+    <rect x="256" y="19" width="96" height="22" rx="11" fill="#FFFBEB"/>
+    <text x="304" y="34" text-anchor="middle" class="pill-txt" fill="#B45309">文字题 91.4%</text>
+    <text x="20" y="60" class="model-name">DeepSeek Harness (DSH)</text>
+    <text x="20" y="106" class="big-num" fill="#B45309">84.98</text>
+    <text x="118" y="106" class="denom">/ 100 均分</text>
+    <text x="20" y="132" class="meta">累计答对 <tspan class="meta-bold">1006 / 1175</tspan>（正确率 <tspan class="meta-bold">85.62%</tspan>）</text>
+    <text x="20" y="152" class="meta">2027 九场均分 84.82 · 视觉图推待突破</text>
+    <!-- Progress bar -->
+    <rect x="20" y="166" width="332" height="8" rx="4" fill="#FFFBEB"/>
+    <rect x="20" y="166" width="282.1" height="8" rx="4" fill="url(#amberFill)"/>
+  </g>
+
+  <!-- Bottom Baseline Strip -->
+  <rect x="20" y="220" width="1160" height="30" rx="8" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <circle cx="38" cy="235" r="5" fill="#94A3B8"/>
+  <text x="52" y="239" class="footer-txt">
+    粉笔十卷全站考生均分基准：<tspan font-weight="700" fill="#0F172A">60.09</tspan> ｜
+    Gemini 领先全站 +37.13 分 · Codex 领先 +36.32 分 · DeepSeek 领先 +24.89 分 ｜
+    全部 <tspan font-weight="700" fill="#0F172A">3,525</tspan> 题次均经交卷回读审计
+  </text>
+</svg>
