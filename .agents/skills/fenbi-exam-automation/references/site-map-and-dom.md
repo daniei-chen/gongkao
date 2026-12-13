@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | **Tiku Catalog (题库大厅)** | `https://www.fenbi.com/spa/tiku/guide/catalog` (or `https://www.fenbi.com/spa/tiku` redirect) | Entry dashboard for exam category (`公考笔试 · 安徽·A类`), subject tabs (`行测` / `申论`), mock contests, special practice, and personal stats. |
 | **Past Papers List (历年试卷)** | `https://www.fenbi.com/spa/tiku/guide/realTest/xingce/xingce` | Filterable by `推荐`, `国考`, `国考模拟题`, `省考模拟题`, provinces (`安徽` ... `重庆`), `深圳市考`, `广州市考`, `政法干警`, `选调`. |
+| **Practice History (练习历史)** | `https://www.fenbi.com/spa/tiku/report/profile/xingce/xingce/history` | Full history list distinguishing submitted scored reports from in-progress `继续做题` sessions. |
 | **Exam Exercise Page (做题作答页)** | `https://spa.fenbi.com/ti/exam/exercise/{key}?routecs=xingce&examcatid=1000212` | `{key}` identifies the paper session (e.g. `1_1_4312bhr`, `1_1_4319q6h`); `routecs=xingce` = subject route; `examcatid=1000212` = exam category ID. |
 | **Solution & Scorecard Page (交卷报告与解析页)** | `https://spa.fenbi.com/ti/exam/solution/{key}?routecs=xingce&examcatid=1000212` | Same `{key}` and query params after replacing `/exercise/` with `/solution/`. |
 | **Backend Exercise API (Observed)** | `https://tiku.fenbi.com/combine/exercise/getExercise?format=html&key={key}&routecs=xingce&kav=...&av=...&hav=...&app=web&apcid=0&deviceId=&gav=2` | Underlying JSON/HTML data endpoint fetched by the Angular SPA. |
